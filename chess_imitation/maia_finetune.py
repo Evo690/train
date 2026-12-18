@@ -248,6 +248,7 @@ def _train_trial(policy, cache, player, train_count, validation_examples,
     optimizer = torch.optim.Adam([policy.player_embedding.weight], lr=lr, weight_decay=0.0)
     rows_per_step = min(args.batch_size, max(1, min(prefix, train_count)))
     best_weights = initial.clone()
+    best_update = 0
     best_metrics = _metric(policy, validation_examples, move_to_index, device, torch, F,
                            chess, board_to_tensor, legal_move_mask, args.eval_batch_size)
     best_rank = (best_metrics["mean_log_loss"], -best_metrics["top1_accuracy"])
@@ -276,6 +277,7 @@ def _train_trial(policy, cache, player, train_count, validation_examples,
             if rank < best_rank:
                 best_rank, best_metrics = rank, metrics
                 best_weights = policy.player_embedding.weight.detach().clone()
+                best_update = update + 1
                 stale = 0
             else:
                 stale += 1
@@ -284,7 +286,34 @@ def _train_trial(policy, cache, player, train_count, validation_examples,
                 break
     with torch.no_grad():
         policy.player_embedding.weight.copy_(best_weights)
-    return best_weights.detach().clone(), best_metrics
+    return best_weights.detach().clone(), best_metrics, best_update
+
+
+def _fit_all_games(policy, cache, player, total_positions, prefix, updates,
+                   learning_rate, anchor_weight, args, torch, F, to_torch,
+                   device, xm):
+    """Refit the final deliverable on every game after holdout scoring is complete."""
+    policy.train()
+    initial = policy.player_embedding.weight.detach().clone()
+    optimizer = torch.optim.Adam([policy.player_embedding.weight], lr=learning_rate,
+                                 weight_decay=0.0)
+    rows_per_step = min(args.batch_size, max(1, min(prefix, total_positions)))
+    for update in range(updates):
+        rows = cache.sample([player], prefix=prefix, rows_per_player=rows_per_step,
+                            seed=args.seed + 909, update=update)
+        batch = to_torch(rows, device)
+        optimizer.zero_grad(set_to_none=True)
+        logits = policy(batch["boards"], batch["player_indices"])
+        loss = F.cross_entropy(logits, batch["labels"])
+        if anchor_weight:
+            loss = loss + anchor_weight * (policy.player_embedding.weight - initial).square().sum()
+        loss.backward()
+        _optimizer_step(optimizer, device, xm)
+        if (update + 1) % 10 == 0 or update + 1 == updates:
+            _sync(device, torch, xm)
+            print(f"All-games refit update {update + 1}/{updates}: "
+                  f"loss={float(loss.detach().cpu()):.4f}", flush=True)
+    return policy.player_embedding.weight.detach().clone()
 
 
 def run(args):
@@ -346,22 +375,22 @@ def run(args):
     ):
         with torch.no_grad():
             policy.player_embedding.weight.copy_(initial_weights)
-        tuned_weights, validation_metrics = _train_trial(
+        tuned_weights, validation_metrics, selected_updates = _train_trial(
             policy, cache, args.username, len(train_examples), validation_examples,
             move_to_index, device, xm, args, trial_number, lr, anchor, prefix,
             torch, F, to_torch, chess, board_to_tensor, legal_move_mask
         )
         trial = {"learning_rate": lr, "anchor_weight": anchor,
-                 "validation": validation_metrics}
+                 "selected_updates": selected_updates, "validation": validation_metrics}
         trials.append(trial)
         rank = (validation_metrics["mean_log_loss"], -validation_metrics["top1_accuracy"])
         if best_trial is None or rank < best_trial[0]:
             best_trial = (rank, tuned_weights, trial)
-    elapsed = time.perf_counter() - started
+    tuning_elapsed = time.perf_counter() - started
     best_weights, chosen = best_trial[1], best_trial[2]
     with torch.no_grad():
         policy.player_embedding.weight.copy_(best_weights)
-    # Final holdout is scored only after validation has selected the settings.
+    # First score the validation-selected model on the untouched holdout.
     heldout_baseline = _metric(
         _make_policy(dataset, args.checkpoint_dir, device, make_policy, prefix),
         heldout_examples, move_to_index, device, torch, F, chess,
@@ -371,6 +400,31 @@ def run(args):
                               torch, F, chess, board_to_tensor, legal_move_mask,
                               args.eval_batch_size)
     validation_adapted = chosen["validation"]
+    evaluation_weights = best_weights.detach().clone()
+
+    # Once model selection and holdout reporting are complete, refit the final
+    # deliverable on every account game. Holdout metrics above remain an honest
+    # estimate for the selected pre-refit adapter, not for this all-data artifact.
+    all_examples = train_examples + validation_examples + heldout_examples
+    all_dataset_root = work_dir / "all_games_dataset"
+    all_cache_root = work_dir / "all_games_cache"
+    _write_dataset(all_dataset_root, args.username, rating, {"train": all_examples})
+    build_cache(all_dataset_root, all_cache_root, splits=("train",), workers=1)
+    all_dataset = Dataset(all_dataset_root)
+    all_cache = PackedDataset(all_cache_root)
+    all_prefix = max(1, len(all_examples))
+    final_policy = _make_policy(all_dataset, args.checkpoint_dir, device,
+                                make_policy, all_prefix)
+    final_updates = max(1, chosen["selected_updates"])
+    final_started = time.perf_counter()
+    final_weights = _fit_all_games(
+        final_policy, all_cache, args.username, len(all_examples), all_prefix,
+        final_updates, chosen["learning_rate"], chosen["anchor_weight"],
+        args, torch, F, to_torch, device, xm
+    )
+    final_refit_elapsed = time.perf_counter() - final_started
+    elapsed = tuning_elapsed + final_refit_elapsed
+
     report = {
         "model": "Maia4All-Strength personalized Maia2 embedding",
         "username": args.username,
@@ -386,35 +440,56 @@ def run(args):
         "validation_personalized": validation_adapted,
         "heldout_baseline": heldout_baseline,
         "heldout_personalized": heldout_adapted,
+        "evaluation_model": "best validation-selected adapter before all-games refit",
         "selected_hyperparameters": {"learning_rate": chosen["learning_rate"],
-                                     "anchor_weight": chosen["anchor_weight"]},
+                                     "anchor_weight": chosen["anchor_weight"],
+                                     "selected_updates": chosen["selected_updates"]},
         "validation_trials": trials,
         "max_updates_per_trial": args.max_updates,
         "batch_size": args.batch_size,
         "elapsed_seconds": round(elapsed, 2),
-        "holdout_policy": "newest whole games; not used for tuning or early stopping",
-        "notes": "Only the 128-d player embedding is personalized; the pretrained Maia backbone is frozen.",
+        "all_games_refit": {
+            "games": len(games),
+            "positions_available": len(all_examples),
+            "updates": final_updates,
+            "seconds": round(final_refit_elapsed, 2),
+            "artifact_uses_holdout_games": True,
+        },
+        "holdout_policy": "newest whole games scored before final refit; never used for tuning",
+        "notes": "Only the 128-d player embedding is personalized; the Maia backbone is frozen. "
+                 "Held-out metrics apply to the evaluation adapter, not the final all-games refit.",
     }
     args.output_dir.mkdir(parents=True, exist_ok=True)
     model_out = args.output_dir / "maia_personal.pt"
+    evaluation_model_out = args.output_dir / "maia_personal_eval.pt"
     report_out = args.output_dir / "evaluation.json"
-    torch.save({
-        "format": "maia4all-personal-embedding-v1",
-        "method": "Maia4All-Strength",
-        "username": args.username,
-        "rating_hint": rating,
-        "player_embedding": best_weights.detach().cpu(),
-        "base_checkpoint": "maia2.pt",
-        "enrichment_checkpoint": "enrichment.pt",
-        "selected_hyperparameters": report["selected_hyperparameters"],
-    }, model_out)
+
+    def save_adapter(path, embedding, fit_scope):
+        torch.save({
+            "format": "maia4all-personal-embedding-v1",
+            "method": "Maia4All-Strength",
+            "username": args.username,
+            "rating_hint": rating,
+            "player_embedding": embedding.detach().cpu(),
+            "base_checkpoint": "maia2.pt",
+            "enrichment_checkpoint": "enrichment.pt",
+            "selected_hyperparameters": report["selected_hyperparameters"],
+            "fit_scope": fit_scope,
+        }, path)
+
+    save_adapter(model_out, final_weights, "all account games after holdout evaluation")
+    save_adapter(evaluation_model_out, evaluation_weights,
+                 "training games only; validation selected; holdout untouched")
     report_out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Validation Maia top-1: baseline {baseline_validation['top1_accuracy']:.1%}; "
           f"personalized {validation_adapted['top1_accuracy']:.1%}")
     print(f"Held-out Maia top-1: baseline {heldout_baseline['top1_accuracy']:.1%}; "
           f"personalized {heldout_adapted['top1_accuracy']:.1%}")
-    print(f"Saved {model_out} and {report_out}; elapsed {elapsed / 60:.1f} min.")
-    print("Use the held-out comparison as the unbiased final check; it is not a strength/Elo estimate.")
+    print(f"Final artifact refit on all {len(games)} games "
+          f"({len(all_examples):,} target moves) after holdout scoring.")
+    print(f"Saved {model_out}, {evaluation_model_out}, and {report_out}; "
+          f"total tuning/refit time {elapsed / 60:.1f} min.")
+    print("Held-out metrics are not an evaluation of the final all-games artifact, since it now includes those games.")
     return report
 
 
