@@ -1,5 +1,5 @@
 import { Chess } from './chess.js';
-import { scoreMove } from './policy.js';
+import { chooseMove } from './policy.js';
 
 const PIECES = {
   w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
@@ -154,7 +154,7 @@ function doBotMove(token) {
   if (!moves.length) return;
   let chosen;
   if (model?.weights) {
-    chosen = moves.reduce((best, move) => scoreMove(model.weights, game, move) > scoreMove(model.weights, game, best) ? move : best, moves[0]);
+    chosen = chooseMove(model.weights, game, moves, 1.0);
   } else {
     chosen = moves[Math.floor(Math.random() * moves.length)];
   }
@@ -197,15 +197,25 @@ async function loadModel() {
     const response = await fetch('./model.json', { cache: 'no-store' });
     if (!response.ok) throw new Error(`Model file returned ${response.status}`);
     const candidate = await response.json();
-    if (candidate.format !== 'chess-imitation-linear-v1' || !Array.isArray(candidate.weights) || candidate.weights.length !== 158) {
+    if (candidate.version !== 1 || !candidate.weights || Array.isArray(candidate.weights) || typeof candidate.weights !== 'object') {
       throw new Error('Model format did not match this page');
     }
     model = candidate;
     const name = candidate.username || 'trained player';
     els.botName.textContent = `${name} style`;
-    const rating = candidate.estimated_rating ? ` · rating ~${candidate.estimated_rating}` : '';
-    els.botDetail.textContent = `${candidate.training_games} training games${rating}`;
-    els.modelStatus.textContent = `${candidate.heldout_games} games held out for evaluation`;
+    els.botDetail.textContent = `${candidate.training_games} training games`;
+    try {
+      const evaluationResponse = await fetch('./evaluation.json', { cache: 'no-store' });
+      if (evaluationResponse.ok) {
+        const evaluation = await evaluationResponse.json();
+        const result = evaluation.top1_accuracy ? ` · held-out top-1 ${evaluation.top1_accuracy}` : '';
+        els.modelStatus.textContent = `${evaluation.heldout_games || 'Held-out'} evaluation games${result}`;
+      } else {
+        els.modelStatus.textContent = 'Model loaded';
+      }
+    } catch {
+      els.modelStatus.textContent = 'Model loaded';
+    }
   } catch (error) {
     model = null;
     els.botName.textContent = 'Style bot (demo)';

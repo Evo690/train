@@ -1,6 +1,8 @@
-# User game data and generated imitation model
-/data/*.pgn
-/chess_imitation/model.json
+# Generated player archives, splits, models and site build artifacts
+/chess_data/
+/chess_bot/__pycache__/
+/tests/__pycache__/
+pages-dist/
 
 # Python environments and caches
 .venv/
@@ -8,4 +10,3 @@ venv/
 __pycache__/
 *.py[cod]
 node_modules/
-pages-dist/
