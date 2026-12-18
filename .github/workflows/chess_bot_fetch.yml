@@ -1,0 +1,36 @@
+# Fetches a player's public chess.com game archive and commits it to the
+# branch, so environments without direct chess.com access can train on it.
+name: Fetch chess.com games
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'chess_bot/fetch_games.py'
+      - '.github/workflows/chess_bot_fetch.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    # Never re-trigger on the bot's own data commits.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Download games from chess.com API
+        run: python chess_bot/fetch_games.py Uchihamadara_169 --out chess_bot/data/raw
+
+      - name: Commit data to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chess_bot/data/raw
+          git diff --cached --quiet || git commit -m "data: fetched chess.com games for Uchihamadara_169"
+          git push
