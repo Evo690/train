@@ -5,14 +5,25 @@ This folder is a second, standalone implementation; it does not import or use th
 ## What training does
 
 - Parses standard-chess PGNs, keeps only games containing the requested account, and removes exact duplicate games.
-- Sorts the games chronologically and reserves the newest `N` whole games (10 by default) for final evaluation. The immediately preceding game is used for early stopping by default; neither validation nor final-holdout moves update the weights.
-- For each target-player decision, extracts legal moves and 158 small action features. Training compares the recorded move against up to eight sampled legal alternatives with a pairwise logistic objective. This is a small reranker, not a new chess engine.
-- Trains by batched NumPy on CPU, or uses PyTorch to benchmark available CPU/CUDA/XLA devices and selects the fastest measured backend. `--max-pairs` caps memory use at 200,000 training pairs by default.
+- Sorts the games chronologically and reserves the newest `N` whole games (10 by default) for final evaluation. Up to the three games immediately before the final holdout are used for validation/early stopping; neither validation nor final-holdout moves update the weights.
+- For each target-player decision, extracts legal moves and 926 action features, including piece-conditioned source/destination squares. Training compares the recorded move against up to eight sampled legal alternatives with a pairwise logistic objective. This is a small reranker, not a new chess engine.
+- Searches five learning-rate/L2 settings on validation games, uses early stopping, and selects the lowest validation log loss; the newest final holdout is not used for tuning.
+- Trains by batched NumPy on CPU, or uses PyTorch to benchmark available CUDA/XLA devices against CPU and selects the fastest measured backend. `--max-pairs` caps memory use at 100,000 training pairs by default.
 - Evaluates train and held-out move prediction (top-1/top-3, reciprocal rank and log loss), writes a numeric model plus JSON report, and includes a median target-side PGN rating as a Stockfish strength hint when available.
 
 Move-prediction metrics are **not Elo or match-strength estimates**. The learned policy has no search/lookahead and is intended to adjust a base engine's choices, not replace one.
 
 ## Start training in Colab
+
+For a quick run after opening this repository's `chess_imitation/Colab_Train.ipynb`, the core Colab cell is:
+
+```python
+!python chess_imitation/fetch_games.py Uchihamadara_169
+!python chess_imitation/train.py --pgn data/uchihamadara_169.pgn --username Uchihamadara_169 --holdout-games 10 --validation-games 3 --device auto --max-pairs 100000
+from google.colab import files
+files.download('chess_imitation/model.json')
+files.download('chess_imitation/evaluation.json')
+```
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Evo690/train/blob/arena/04d0e538-train/chess_imitation/Colab_Train.ipynb)
 
@@ -31,7 +42,7 @@ python chess_imitation/train.py \
   --pgn data/uchihamadara_169.pgn \
   --username Uchihamadara_169 \
   --holdout-games 10 \
-  --validation-games 1 \
+  --validation-games 3 \
   --device auto
 ```
 

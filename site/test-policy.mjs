@@ -7,10 +7,12 @@ test('browser feature width and square normalization match the trainer', () => {
   const game = new Chess();
   const move = game.moves({ verbose: true }).find(item => item.from === 'e2' && item.to === 'e4');
   const features = moveFeatures(game, move);
-  assert.equal(features.length, 158);
+  assert.equal(features.length, 926);
   assert.equal(features[12], 1);
   assert.equal(features[64 + 28], 1);
   assert.equal(features[128], 1);
+  assert.equal(features[158 + 12], 1); // pawn leaving e2
+  assert.equal(features[542 + 28], 1); // pawn arriving on e4
   assert.equal(features[148], 1);
   assert.equal(features[153], 2 / 7);
 });
@@ -38,7 +40,7 @@ test('captures, promotions and sampled policy moves remain legal', () => {
   const promotion = board.moves({ verbose: true }).find(item => item.from === 'a7' && item.to === 'a8' && item.promotion === 'q');
   assert.ok(promotion);
   assert.equal(moveFeatures(board, promotion)[143], 1);
-  assert.equal(scoreMove(Array(158).fill(0), board, promotion), 0);
-  const selected = chooseMove(Array(158).fill(0), board, board.moves({ verbose: true }));
+  assert.equal(scoreMove(Array(926).fill(0), board, promotion), 0);
+  const selected = chooseMove(Array(926).fill(0), board, board.moves({ verbose: true }));
   assert.ok(board.moves({ verbose: true }).some(move => move.san === selected.san));
 });

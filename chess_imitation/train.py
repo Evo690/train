@@ -23,40 +23,63 @@ try:
 except ImportError as exc:
     raise SystemExit("Install dependencies with: pip install -r chess_imitation/requirements.txt") from exc
 
-FEATURES = 158
+FEATURES = 926
 FORMAT = "chess-imitation-ranker-v2"
 
 
-def move_features(board: chess.Board, move: chess.Move) -> list[float]:
-    """Features for one legal move, with both colors normalized as White."""
-    v = [0.0] * FEATURES
-    v[move.from_square] = 1.0
-    v[64 + move.to_square] = 1.0
-    piece = board.piece_at(move.from_square)
-    v[128 + piece.piece_type - 1] = 1.0
-    captured = board.piece_at(move.to_square)
+def move_feature_items(board: chess.Board, move: chess.Move) -> list[tuple[int, float]]:
+    """Sparse active feature indices for one legal move; both colors normalized as White."""
+    source, target = move.from_square, move.to_square
+    piece = board.piece_at(source)
+    piece_index = piece.piece_type - 1
+    items = [
+        (source, 1.0), (64 + target, 1.0), (128 + piece_index, 1.0),
+        (158 + piece_index * 64 + source, 1.0),
+        (542 + piece_index * 64 + target, 1.0),
+        (145, float(board.is_capture(move))),
+        (146, float(board.is_castling(move))),
+        (147, float(board.gives_check(move))),
+        (148, float(piece.piece_type == chess.PAWN)),
+        (149, float(piece.piece_type == chess.KNIGHT)),
+        (150, float(piece.piece_type == chess.BISHOP)),
+        (151, float(piece.piece_type == chess.ROOK)),
+        (152, float(piece.piece_type == chess.QUEEN)),
+        (153, (chess.square_rank(target) - chess.square_rank(source)) / 7.0),
+        (154, abs(chess.square_file(target) - chess.square_file(source)) / 7.0),
+    ]
+    captured = board.piece_at(target)
     if board.is_en_passant(move):
         captured = chess.Piece(chess.PAWN, not board.turn)
     if captured:
-        v[134 + captured.piece_type - 1] = 1.0
+        items.append((134 + captured.piece_type - 1, 1.0))
     if move.promotion:
-        v[140 + move.promotion - chess.KNIGHT] = 1.0
-    offset = 145
-    v[offset + 0] = float(board.is_capture(move))
-    v[offset + 1] = float(board.is_castling(move))
-    v[offset + 2] = float(board.gives_check(move))
-    v[offset + 3] = float(piece.piece_type == chess.PAWN)
-    v[offset + 4] = float(piece.piece_type == chess.KNIGHT)
-    v[offset + 5] = float(piece.piece_type == chess.BISHOP)
-    v[offset + 6] = float(piece.piece_type == chess.ROOK)
-    v[offset + 7] = float(piece.piece_type == chess.QUEEN)
-    v[offset + 8] = (chess.square_rank(move.to_square) - chess.square_rank(move.from_square)) / 7.0
-    v[offset + 9] = abs(chess.square_file(move.to_square) - chess.square_file(move.from_square)) / 7.0
-    file_to, rank_to = chess.square_file(move.to_square), chess.square_rank(move.to_square)
-    v[offset + 10] = 1.0 - (abs(file_to - 3.5) + abs(rank_to - 3.5)) / 7.0
-    v[offset + 11] = float(board.is_attacked_by(not board.turn, move.to_square))
-    v[offset + 12] = float(board.is_attacked_by(board.turn, move.to_square))
-    return v
+        items.append((140 + move.promotion - chess.KNIGHT, 1.0))
+    file_to, rank_to = chess.square_file(target), chess.square_rank(target)
+    center = 1.0 - (abs(file_to - 3.5) + abs(rank_to - 3.5)) / 7.0
+    if center:
+        items.append((155, center))
+    if board.is_attacked_by(not board.turn, target):
+        items.append((156, 1.0))
+    if board.is_attacked_by(board.turn, target):
+        items.append((157, 1.0))
+    # Skip zero-valued categorical/continuous features to keep pair generation sparse.
+    return [(index, value) for index, value in items if value]
+
+
+def move_features(board: chess.Board, move: chess.Move) -> list[float]:
+    """Dense model vector, useful to inspect and test the feature layout."""
+    vector = [0.0] * FEATURES
+    for index, value in move_feature_items(board, move):
+        vector[index] = value
+    return vector
+
+
+def score(weights: list[float], features: list[float]) -> float:
+    return sum(w * x for w, x in zip(weights, features))
+
+
+def score_move(weights: list[float], board: chess.Board, move: chess.Move) -> float:
+    return sum(weights[index] * value for index, value in move_feature_items(board, move))
 
 
 def orient(board: chess.Board, move: chess.Move, color: chess.Color):
@@ -67,10 +90,6 @@ def orient(board: chess.Board, move: chess.Move, color: chess.Color):
         chess.square_mirror(move.to_square),
         promotion=move.promotion,
     )
-
-
-def score(weights: list[float], features: list[float]) -> float:
-    return sum(w * x for w, x in zip(weights, features))
 
 
 def _target_color(game, username):
@@ -128,7 +147,7 @@ def _legal_features(fen: str, chosen_uci: str):
         label = legal.index(chosen)
     except ValueError as exc:
         raise ValueError(f"Recorded move {chosen_uci} is not legal in {fen}") from exc
-    return board, legal, label, [move_features(board, move) for move in legal]
+    return board, legal, label, [move_feature_items(board, move) for move in legal]
 
 
 def build_pairs(examples, negatives_per_position: int, max_pairs: int, seed: int):
@@ -141,7 +160,7 @@ def build_pairs(examples, negatives_per_position: int, max_pairs: int, seed: int
     pair_count = sum(min(negatives_per_position, max(0, len(list(chess.Board(fen).legal_moves)) - 1)) for fen, _ in selected)
     if pair_count == 0:
         raise ValueError("No player decisions with legal alternatives were available for training")
-    pairs = np.empty((pair_count, FEATURES), dtype=np.float32)
+    pairs = np.zeros((pair_count, FEATURES), dtype=np.float32)
     row = 0
     for fen, chosen_uci in selected:
         _, legal, label, feature_rows = _legal_features(fen, chosen_uci)
@@ -150,7 +169,10 @@ def build_pairs(examples, negatives_per_position: int, max_pairs: int, seed: int
         if len(negative_indices) > negatives_per_position:
             negative_indices = rng.sample(negative_indices, negatives_per_position)
         for other in negative_indices:
-            np.subtract(chosen_features, feature_rows[other], out=pairs[row])
+            for index, value in chosen_features:
+                pairs[row, index] += value
+            for index, value in feature_rows[other]:
+                pairs[row, index] -= value
             row += 1
     return pairs[:row]
 
@@ -160,8 +182,8 @@ def evaluate(weights, examples):
         return {"positions": 0, "top1_accuracy": None, "top3_accuracy": None, "mrr": None, "mean_log_loss": None}
     top1 = top3 = mrr = loss = baseline = 0.0
     for fen, chosen_uci in examples:
-        _, legal, actual_index, rows = _legal_features(fen, chosen_uci)
-        logits = [score(weights, row) for row in rows]
+        board, legal, actual_index, feature_rows = _legal_features(fen, chosen_uci)
+        logits = [sum(weights[index] * value for index, value in row) for row in feature_rows]
         order = sorted(range(len(legal)), key=lambda i: logits[i], reverse=True)
         rank = order.index(actual_index) + 1
         top1 += rank == 1
@@ -182,10 +204,10 @@ def evaluate(weights, examples):
     }
 
 
-def _numpy_step(pairs, weights, first_moment, second_moment, step, lr, np):
+def _numpy_step(pairs, weights, first_moment, second_moment, step, lr, np, l2=2e-4):
     margin = pairs @ weights
     derivative = -1.0 / (1.0 + np.exp(np.clip(margin, -40, 40)))
-    gradient = (pairs.T @ derivative) / len(pairs) + 2e-4 * weights
+    gradient = (pairs.T @ derivative) / len(pairs) + l2 * weights
     first_moment *= 0.9
     first_moment += 0.1 * gradient
     second_moment *= 0.999
@@ -193,8 +215,7 @@ def _numpy_step(pairs, weights, first_moment, second_moment, step, lr, np):
     m_hat = first_moment / (1.0 - 0.9**step)
     v_hat = second_moment / (1.0 - 0.999**step)
     weights -= lr * m_hat / (np.sqrt(v_hat) + 1e-8)
-    loss = np.logaddexp(0.0, -margin).mean()
-    return float(loss)
+    return float(np.logaddexp(0.0, -margin).mean())
 
 
 def _sync(device, torch):
@@ -213,17 +234,18 @@ def _accelerators(torch):
         options.append(("cuda", torch.device("cuda")))
     try:
         import torch_xla.core.xla_model as xm
-        options.append((str(xm.xla_device()), xm.xla_device()))
+        device = xm.xla_device()
+        options.append((str(device), device))
     except Exception:
         pass
     return options
 
 
-def _torch_step(model, optimizer, cpu_batch, device, torch):
+def _torch_step(model, optimizer, cpu_batch, device, torch, l2=2e-4):
     batch = torch.as_tensor(cpu_batch, dtype=torch.float32, device=device)
     optimizer.zero_grad(set_to_none=True)
     margins = batch @ model
-    loss = torch.nn.functional.softplus(-margins).mean() + 1e-4 * (model * model).sum()
+    loss = torch.nn.functional.softplus(-margins).mean() + 0.5 * l2 * (model * model).sum()
     loss.backward()
     if device.type == "xla":
         import torch_xla.core.xla_model as xm
@@ -296,7 +318,7 @@ def choose_backend(requested, pairs, batch_size, rate):
     return fastest, device, results
 
 
-def train_pairs(pairs, epochs, batch_size, rate, seed, backend, device, validation_examples=None, patience=4):
+def train_pairs(pairs, epochs, batch_size, rate, seed, backend, device, validation_examples=None, patience=4, l2=2e-4):
     import numpy as np
     rng = np.random.default_rng(seed)
     validation_examples = validation_examples or []
@@ -327,7 +349,7 @@ def train_pairs(pairs, epochs, batch_size, rate, seed, backend, device, validati
             for start in range(0, len(order), batch_size):
                 batch = pairs[order[start:start + batch_size]]
                 step += 1
-                losses.append(_numpy_step(batch, weights, first, second, step, lr, np))
+                losses.append(_numpy_step(batch, weights, first, second, step, lr, np, l2))
             epochs_trained = epoch + 1
             print(f"Epoch {epochs_trained}/{epochs}: pairwise loss {statistics.mean(losses):.4f}")
             if checkpoint(weights.tolist(), epochs_trained):
@@ -345,7 +367,7 @@ def train_pairs(pairs, epochs, batch_size, rate, seed, backend, device, validati
         optimizer.param_groups[0]["lr"] = rate / (1.0 + epoch / max(epochs, 1))
         losses = []
         for start in range(0, len(order), batch_size):
-            losses.append(_torch_step(model, optimizer, pairs[order[start:start + batch_size]], device, torch))
+            losses.append(_torch_step(model, optimizer, pairs[order[start:start + batch_size]], device, torch, l2))
         _sync(device, torch)
         epochs_trained = epoch + 1
         print(f"Epoch {epochs_trained}/{epochs}: pairwise loss {statistics.mean(losses):.4f}")
@@ -362,13 +384,16 @@ def main():
     parser.add_argument("--pgn", type=Path, required=True, help="Chess.com PGN or another standard PGN")
     parser.add_argument("--username", required=True)
     parser.add_argument("--holdout-games", type=int, default=10, help="Keep newest N complete games for evaluation")
-    parser.add_argument("--validation-games", type=int, default=1, help="Use the preceding N games for early stopping")
+    parser.add_argument("--validation-games", type=int, default=3, help="Use the preceding N games for early stopping/tuning")
     parser.add_argument("--patience", type=int, default=4, help="Stop after this many unimproved validation epochs")
     parser.add_argument("--epochs", type=int, default=25)
     parser.add_argument("--batch-size", type=int, default=4096)
     parser.add_argument("--negative-moves", type=int, default=8)
-    parser.add_argument("--max-pairs", type=int, default=200000, help="0 keeps all sampled pairs")
+    parser.add_argument("--max-pairs", type=int, default=100000, help="0 keeps all sampled pairs")
     parser.add_argument("--rate", type=float, default=0.03)
+    parser.add_argument("--l2", type=float, default=2e-4)
+    parser.add_argument("--tune", action=argparse.BooleanOptionalAction, default=True,
+                        help="Search a small learning-rate/L2 grid on validation games")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda", "xla"), default="auto")
     parser.add_argument("--output", type=Path, default=Path("chess_imitation/model.json"))
@@ -377,8 +402,9 @@ def main():
     if (args.holdout_games < 1 or args.validation_games < 0 or args.patience < 1 or args.epochs < 1
             or args.batch_size < 1 or args.negative_moves < 1):
         parser.error("holdout-games, epochs, batch-size, patience and negatives must be positive; validation-games may be zero")
-    if args.max_pairs < 0 or not math.isfinite(args.rate) or args.rate <= 0:
-        parser.error("max-pairs must be nonnegative and rate must be positive")
+    if (args.max_pairs < 0 or not math.isfinite(args.rate) or args.rate <= 0
+            or not math.isfinite(args.l2) or args.l2 <= 0):
+        parser.error("max-pairs must be nonnegative; rate and l2 must be positive")
     if not args.pgn.is_file():
         parser.error(f"PGN file not found: {args.pgn}")
     try:
@@ -407,15 +433,44 @@ def main():
     print(f"Chronological split: {len(train_games)} train / {len(validation_games)} validation / {len(holdout_games)} held out")
     print(f"Training decisions: {len(train_examples):,}; sampled preference pairs: {len(pairs):,}")
     print(f"Selected backend: {backend}")
+    configs = [(args.rate, args.l2)]
+    if args.tune and validation_examples:
+        proposed = [
+            (args.rate / 3.0, args.l2),
+            (args.rate, args.l2),
+            (args.rate * 3.0, args.l2),
+            (args.rate, args.l2 / 10.0),
+            (args.rate, args.l2 * 10.0),
+        ]
+        configs = list(dict.fromkeys((float(rate), float(l2)) for rate, l2 in proposed))
+    elif args.tune:
+        print("No validation games available; skipping hyperparameter search and training with the configured rate/L2.")
+
     started = time.perf_counter()
-    weights, epochs_trained, best_epoch, best_validation_loss = train_pairs(
-        pairs, args.epochs, args.batch_size, args.rate, args.seed, backend, device,
-        validation_examples=validation_examples, patience=args.patience
-    )
+    trials = []
+    best = None
+    for trial_number, (rate, l2) in enumerate(configs, 1):
+        if len(configs) > 1:
+            print(f"Validation trial {trial_number}/{len(configs)}: rate={rate:g}, l2={l2:g}")
+        trial_weights, epochs_trained, best_epoch, best_validation_loss = train_pairs(
+            pairs, args.epochs, args.batch_size, rate, args.seed, backend, device,
+            validation_examples=validation_examples, patience=args.patience, l2=l2
+        )
+        validation_metrics_trial = evaluate(trial_weights, validation_examples) if validation_examples else None
+        trial = {"rate": rate, "l2": l2, "epochs_trained": epochs_trained, "best_epoch": best_epoch,
+                 "validation_loss": validation_metrics_trial["mean_log_loss"] if validation_metrics_trial else None,
+                 "validation_top1": validation_metrics_trial["top1_accuracy"] if validation_metrics_trial else None}
+        trials.append(trial)
+        # Holdout games are deliberately not considered in hyperparameter selection.
+        rank = (trial["validation_loss"], -trial["validation_top1"]) if validation_metrics_trial else (0.0, 0.0)
+        if best is None or rank < best[0]:
+            best = (rank, trial_weights, trial, validation_metrics_trial)
     elapsed = time.perf_counter() - started
+    weights, selected_trial, validation_metrics = best[1], best[2], best[3]
     train_metrics = evaluate(weights, train_examples[:min(len(train_examples), 10000)])
-    validation_metrics = evaluate(weights, validation_examples) if validation_examples else None
     holdout_metrics = evaluate(weights, holdout_examples)
+    print(f"Selected rate={selected_trial['rate']:g}, l2={selected_trial['l2']:g}; "
+          f"best epoch={selected_trial['best_epoch']}")
     rating_values = []
     for _, game, color in train_games:
         try:
@@ -438,10 +493,12 @@ def main():
         "estimated_rating": rating,
         "metrics": {"train": train_metrics, "validation": validation_metrics, "heldout": holdout_metrics},
         "trainer": {"backend": backend, "seconds": round(elapsed, 2), "benchmark_seconds_per_batch": benchmark,
-                    "epochs_requested": args.epochs, "epochs_trained": epochs_trained, "best_epoch": best_epoch,
-                    "best_validation_loss": best_validation_loss, "seed": args.seed,
-                    "holdout_games": args.holdout_games, "validation_games": len(validation_games),
-                    "negative_moves": args.negative_moves, "max_pairs": args.max_pairs},
+                    "epochs_requested": args.epochs, "epochs_trained": selected_trial["epochs_trained"],
+                    "best_epoch": selected_trial["best_epoch"], "best_validation_loss": selected_trial["validation_loss"],
+                    "selected_rate": selected_trial["rate"], "selected_l2": selected_trial["l2"],
+                    "tuning_trials": trials, "seed": args.seed, "holdout_games": args.holdout_games,
+                    "validation_games": len(validation_games), "negative_moves": args.negative_moves,
+                    "max_pairs": args.max_pairs},
         "split": "newest whole games held out chronologically; holdout moves never update weights",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

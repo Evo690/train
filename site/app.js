@@ -197,7 +197,7 @@ async function loadModel() {
     const response = await fetch('./model.json', { cache: 'no-store' });
     if (!response.ok) throw new Error(`Model file returned ${response.status}`);
     const candidate = await response.json();
-    if (candidate.format !== 'chess-imitation-ranker-v2' || !Array.isArray(candidate.weights) || candidate.weights.length !== 158) {
+    if (candidate.format !== 'chess-imitation-ranker-v2' || !Array.isArray(candidate.weights) || candidate.weights.length !== 926) {
       throw new Error('Model format did not match this page');
     }
     model = candidate;

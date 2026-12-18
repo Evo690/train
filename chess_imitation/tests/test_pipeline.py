@@ -33,6 +33,8 @@ class IndependentPipelineTests(unittest.TestCase):
         self.assertEqual(features[12], 1.0)
         self.assertEqual(features[64 + 28], 1.0)
         self.assertEqual(features[148], 1.0)
+        self.assertEqual(features[158 + 12], 1.0)
+        self.assertEqual(features[542 + 28], 1.0)
 
         board.push_uci("e2e4")
         black_move = chess.Move.from_uci("e7e5")
@@ -107,6 +109,7 @@ class IndependentPipelineTests(unittest.TestCase):
             report = __import__("json").loads(report_path.read_text())
         self.assertEqual(model["format"], train.FORMAT)
         self.assertEqual(model["heldout_games"], 1)
+        self.assertEqual(len(model["trainer"]["tuning_trials"]), 5)
         self.assertEqual(report["heldout_games"], 1)
         self.assertEqual(report["heldout"]["positions"], model["metrics"]["heldout"]["positions"])
 

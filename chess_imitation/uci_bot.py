@@ -16,9 +16,9 @@ except ImportError as exc:
     raise SystemExit("Missing dependency. Install with: python -m pip install -r chess_imitation/requirements.txt") from exc
 
 try:
-    from .train import FEATURES, move_features, orient, score
+    from .train import FEATURES, orient, score_move
 except ImportError:  # direct execution: python chess_imitation/uci_bot.py
-    from train import FEATURES, move_features, orient, score
+    from train import FEATURES, orient, score_move
 
 
 class ImitationUCI:
@@ -99,7 +99,7 @@ class ImitationUCI:
             policy = {}
             for move in legal:
                 policy_board, policy_move = orient(self.board, move, self.board.turn)
-                policy[move] = score(self.weights, move_features(policy_board, policy_move))
+                policy[move] = score_move(self.weights, policy_board, policy_move)
 
         try:
             self.open_engine()

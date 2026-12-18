@@ -13,10 +13,13 @@ export function moveFeatures(game, move) {
   const color = game.turn();
   const from = squareIndex(move.from, color);
   const to = squareIndex(move.to, color);
-  const features = Array(158).fill(0);
+  const features = Array(926).fill(0);
   features[from] = 1;
   features[64 + to] = 1;
-  features[128 + TYPE_INDEX[move.piece] - 1] = 1;
+  const pieceIndex = TYPE_INDEX[move.piece] - 1;
+  features[128 + pieceIndex] = 1;
+  features[158 + pieceIndex * 64 + from] = 1;
+  features[542 + pieceIndex * 64 + to] = 1;
   if (move.captured) features[134 + TYPE_INDEX[move.captured] - 1] = 1;
   if (move.promotion) features[140 + TYPE_INDEX[move.promotion] - 2] = 1;
   const probe = new game.constructor(game.fen());
