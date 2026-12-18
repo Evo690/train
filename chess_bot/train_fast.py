@@ -105,7 +105,7 @@ def _sync(device, torch):
 def _optimizer_step(optimizer, device):
     if device.type == "xla":
         import torch_xla.core.xla_model as xm
-        xm.optimizer_step(optimizer, barrier=False)
+        xm.optimizer_step(optimizer)
     else:
         optimizer.step()
 
