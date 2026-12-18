@@ -1,0 +1,5 @@
+# Generated player game archives, splits and trained models
+/chess_data/
+/chess_bot/__pycache__/
+/tests/__pycache__/
+/.venv/
