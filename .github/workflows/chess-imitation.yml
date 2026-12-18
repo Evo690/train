@@ -1,0 +1,114 @@
+name: Train Independent Chess Imitation Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      username:
+        description: Chess.com username
+        required: true
+        default: Uchihamadara_169
+        type: string
+      holdout_games:
+        description: Newest whole games reserved for evaluation
+        required: true
+        default: "10"
+        type: string
+  schedule:
+    - cron: "41 5 1 * *"
+
+permissions:
+  actions: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: player-style-pages
+  cancel-in-progress: false
+
+jobs:
+  train-evaluate-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PLAYER_USERNAME: ${{ inputs.username || 'Uchihamadara_169' }}
+      HOLDOUT_GAMES: ${{ inputs.holdout_games || '10' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install CPU and static-page dependencies
+        run: |
+          python -m pip install -r chess_imitation/requirements.txt
+          npm ci
+
+      - name: Test independent trainer and browser policy
+        run: |
+          python -m unittest discover -s chess_imitation/tests -v
+          npm test
+
+      - name: Download public Chess.com PGNs
+        run: python chess_imitation/fetch_games.py "$PLAYER_USERNAME"
+
+      - name: Train and evaluate (newest games held out)
+        run: >-
+          python chess_imitation/train.py
+          --pgn "data/${PLAYER_USERNAME,,}.pgn"
+          --username "$PLAYER_USERNAME"
+          --holdout-games "$HOLDOUT_GAMES"
+          --device auto
+          --output chess_imitation/model.json
+          --report chess_imitation/evaluation.json
+
+      - name: Assemble browser play page
+        run: |
+          mkdir -p pages-dist
+          cp site/index.html site/style.css site/app.js site/policy.js pages-dist/
+          cp node_modules/chess.js/dist/esm/chess.js pages-dist/chess.js
+          cp node_modules/chess.js/LICENSE pages-dist/CHESS_JS_LICENSE.txt
+          cp chess_imitation/model.json chess_imitation/evaluation.json pages-dist/
+
+      - name: Upload independent model and evaluation
+        uses: actions/upload-artifact@v4
+        with:
+          name: player-style-model-and-evaluation
+          path: |
+            chess_imitation/model.json
+            chess_imitation/evaluation.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Add metrics to workflow summary
+        run: |
+          {
+            echo '## Held-out evaluation (move matching, not Elo)'
+            echo '```json'
+            cat chess_imitation/evaluation.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static play page
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
+
+      - name: Deploy play page
+        id: deployment
+        uses: actions/deploy-pages@v4

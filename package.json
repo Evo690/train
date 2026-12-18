@@ -1,0 +1,13 @@
+{
+  "name": "chess-imitation-pages",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static play page for a Chess.com player-style bot",
+  "scripts": {
+    "test": "node --test site/test-policy.mjs"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0"
+  }
+}
