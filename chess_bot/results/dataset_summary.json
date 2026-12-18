@@ -1,0 +1,12 @@
+{
+  "player": "Uchihamadara_169",
+  "source_pgn": "/home/user/train/chess_bot/data/raw/uchihamadara_169.pgn",
+  "seed": 42,
+  "games_total": 3128,
+  "games_train": 2915,
+  "games_val": 153,
+  "games_holdout": 60,
+  "records_train": 83812,
+  "records_val": 4382,
+  "chunk_records": 4000
+}

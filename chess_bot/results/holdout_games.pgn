@@ -1,0 +1,1679 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2024.09.08"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "edodo02"]
+[Result "1-0"]
+[CurrentPosition "rnb1k2r/pppp2pp/5p2/1B2P1N1/1B1P4/P7/5K1P/R2Q3R b kq -"]
+[Timezone "UTC"]
+[ECO "C25"]
+[ECOUrl "https://www.chess.com/openings/Vienna-Game-Anderssen-Defense-3.Nf3"]
+[UTCDate "2024.09.08"]
+[UTCTime "06:00:46"]
+[WhiteElo "414"]
+[BlackElo "205"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "06:00:46"]
+[EndDate "2024.09.08"]
+[EndTime "06:02:34"]
+[Link "https://www.chess.com/game/live/b0ac90eb-6da7-11ef-bb45-0e5aa601000f"]
+
+1. e4 e5 2. Nf3 Bc5 3. Nc3 Qf6 4. Be2 Qh6 5. g4 Qh3 6. Ng1 Qxg4 7. Nf3 Bxf2+ 8.
+Kxf2 Qe6 9. d4 exd4 10. Nd5 d3 11. cxd3 Qe5 12. Bd2 Qd6 13. e5 Qa6 14. b4 Qb5
+15. d4 Nf6 16. Bxb5 Nxd5 17. Ng5 Nxb4 18. a3 f6 19. Bxb4 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2024.09.14"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "raymongs123"]
+[Result "0-1"]
+[CurrentPosition "2k3rr/ppp1p2p/5p2/8/7P/2P5/PP4qK/n7 w - -"]
+[Timezone "UTC"]
+[ECO "B01"]
+[ECOUrl "https://www.chess.com/openings/Scandinavian-Defense"]
+[UTCDate "2024.09.14"]
+[UTCTime "08:49:53"]
+[WhiteElo "153"]
+[BlackElo "178"]
+[TimeControl "60"]
+[Termination "raymongs123 won by checkmate"]
+[StartTime "08:49:53"]
+[EndDate "2024.09.14"]
+[EndTime "08:51:20"]
+[Link "https://www.chess.com/game/live/4f408335-7276-11ef-987f-847ac201000f"]
+
+1. e4 d5 2. Nf3 dxe4 3. Nh4 f6 4. Nc3 g5 5. Nxe4 gxh4 6. g3 hxg3 7. fxg3 Nh6 8.
+g4 Bxg4 9. h3 Bxd1 10. Kxd1 Nc6 11. Ke1 Nd4 12. c3 Nc2+ 13. Kd1 Nxa1 14. Ke2
+Qd7 15. d3 O-O-O 16. Bxh6 Qxd3+ 17. Ke1 Qxe4+ 18. Kf2 Qxh1 19. Bxf8 Rdxf8 20.
+Kg3 Qxf1 21. Kh2 Rfg8 22. h4 Qg2# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2024.11.18"]
+[Round "-"]
+[White "KP_PHYSICS"]
+[Black "Uchihamadara_169"]
+[Result "1-0"]
+[CurrentPosition "rnbqkb1r/pp3Q1p/3p3p/2p1p3/2B1P3/3P4/PPP2PPP/RN2K1NR b KQkq -"]
+[Timezone "UTC"]
+[ECO "C20"]
+[ECOUrl "https://www.chess.com/openings/Kings-Pawn-Opening-1...e5"]
+[UTCDate "2024.11.18"]
+[UTCTime "17:20:19"]
+[WhiteElo "332"]
+[BlackElo "308"]
+[TimeControl "60"]
+[Termination "KP_PHYSICS won by checkmate"]
+[StartTime "17:20:19"]
+[EndDate "2024.11.18"]
+[EndTime "17:20:33"]
+[Link "https://www.chess.com/game/live/62a716d8-a5d1-11ef-b62b-1fb1b701000f"]
+
+1. e4 e5 2. Qf3 Nh6 3. Bc4 d6 4. d3 c5 5. Bxh6 gxh6 6. Qxf7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2024.11.22"]
+[Round "-"]
+[White "sushanthkumar"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "4r1k1/p1pq3p/2p4R/5Q2/2p5/2P5/PPP2PPP/R5K1 w - -"]
+[Timezone "UTC"]
+[ECO "C64"]
+[ECOUrl "https://www.chess.com/openings/Ruy-Lopez-Opening-Classical-Defense"]
+[UTCDate "2024.11.22"]
+[UTCTime "15:51:53"]
+[WhiteElo "326"]
+[BlackElo "333"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "15:51:53"]
+[EndDate "2024.11.22"]
+[EndTime "15:53:36"]
+[Link "https://www.chess.com/game/live/b1b0b9c3-a8e9-11ef-94c6-c0e04801000f"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. Bxc6 bxc6 5. Nxe5 d6 6. Nd3 Bg4 7. Qxg4 Nf6
+8. Qxg7 Rf8 9. O-O Nxe4 10. Nxc5 dxc5 11. Nc3 Nxc3 12. dxc3 c4 13. Bg5 f6 14.
+Bxf6 Rxf6 15. Rfe1+ Re6 16. Qg8+ Ke7 17. Qxe6+ Kf8 18. Qf5+ Kg8 19. Re6 Qd7 20.
+Rh6 Re8 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2024.11.23"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "slimreaperman"]
+[Result "1-0"]
+[CurrentPosition "r4k2/1bp1b2Q/p3R2p/3n4/3p4/8/PPP2PPP/R5K1 b - -"]
+[Timezone "UTC"]
+[ECO "C25"]
+[ECOUrl "https://www.chess.com/openings/Vienna-Game"]
+[UTCDate "2024.11.23"]
+[UTCTime "16:00:04"]
+[WhiteElo "380"]
+[BlackElo "381"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "16:00:04"]
+[EndDate "2024.11.23"]
+[EndTime "16:01:59"]
+[Link "https://www.chess.com/game/live/00977cce-a9b4-11ef-b62b-1fb1b701000f"]
+
+1. e4 e5 2. Nc3 Qh4 3. Nf3 Qe7 4. Bc4 Nc6 5. d3 Nf6 6. O-O d6 7. Ng5 a6 8. Nxf7
+Rg8 9. Ng5 h6 10. Nh7 Rh8 11. Nxf6+ gxf6 12. d4 exd4 13. Nd5 Qxe4 14. Nxf6+ Ke7
+15. Nxe4 d5 16. Bg5+ Ke8 17. Bf6 Rh7 18. Ng5 Rg7 19. Ne6 Re7 20. Bxe7 Bxe7 21.
+Bxd5 Nb4 22. Bxb7 Bxb7 23. Ng7+ Kf7 24. Re1 Kxg7 25. Qe2 Kg6 26. Qg4+ Kf6 27.
+Re4 Nd5 28. Re6+ Kf7 29. Qg6+ Kf8 30. Qh7 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2024.11.27"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "Saras_gambit"]
+[Result "1-0"]
+[CurrentPosition "r1b5/p2qk1pp/2p1n3/p3PQ2/1P1P4/2P5/6PP/R4RK1 b - -"]
+[Timezone "UTC"]
+[ECO "C50"]
+[ECOUrl "https://www.chess.com/openings/Giuoco-Piano-Game-Giuoco-Pianissimo-Italian-Four-Knights-Variation-5...d6"]
+[UTCDate "2024.11.27"]
+[UTCTime "16:25:33"]
+[WhiteElo "397"]
+[BlackElo "377"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "16:25:33"]
+[EndDate "2024.11.27"]
+[EndTime "16:27:22"]
+[Link "https://www.chess.com/game/live/39af0a14-acdc-11ef-adf0-920be601000f"]
+
+1. e4 e5 2. Nc3 Nc6 3. Nf3 Bc5 4. Bc4 Nf6 5. d3 d6 6. Ng5 O-O 7. O-O Nd4 8.
+Nxf7 Rxf7 9. Bxf7+ Kxf7 10. Bg5 Ne6 11. Bxf6 Qxf6 12. Nd5 Qd8 13. c3 Ng5 14. b4
+Bb6 15. a4 c6 16. Nxb6 Qxb6 17. a5 Qc7 18. f4 Ne6 19. fxe5+ Ke7 20. exd6+ Qxd6
+21. e5 Qd7 22. d4 b6 23. Qg4 bxa5 24. Qf5 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2024.11.28"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "islamabdo75"]
+[Result "0-1"]
+[CurrentPosition "r5k1/ppp3pp/3P4/4p3/4n3/8/P1Pq2PP/R2K3R w - -"]
+[Timezone "UTC"]
+[ECO "C28"]
+[ECOUrl "https://www.chess.com/openings/Bishops-Opening-Berlin-Vienna-Hybrid-Variation-4...Bb4-5.Nf3"]
+[UTCDate "2024.11.28"]
+[UTCTime "16:43:59"]
+[WhiteElo "382"]
+[BlackElo "402"]
+[TimeControl "60"]
+[Termination "islamabdo75 won by checkmate"]
+[StartTime "16:43:59"]
+[EndDate "2024.11.28"]
+[EndTime "16:45:03"]
+[Link "https://www.chess.com/game/live/f7b78de8-ada7-11ef-8ca8-056a9c01000f"]
+
+1. e4 e5 2. Nc3 Nc6 3. Nf3 Nf6 4. Bc4 Bb4 5. d3 Bxc3+ 6. bxc3 Qe7 7. Ng5 O-O 8.
+Nxf7 Rxf7 9. Bxf7+ Qxf7 10. d4 exd4 11. cxd4 d6 12. d5 Ne5 13. Bb2 Bg4 14. Bxe5
+Bxd1 15. Kxd1 dxe5 16. d6 Nxe4 17. Ke1 Qxf2+ 18. Kd1 Qd2# 0-1
+
+[Event ""]
+[Site "Chess.com"]
+[Date "2024.12.18"]
+[Round "-"]
+[White "nicktzyapa"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "r2qr2k/1pp2p2/p5pp/1b1P4/4P1P1/2b2Q1P/PP3PB1/R3K3 w - - 0 22"]
+[Timezone "UTC"]
+[ECO "D35"]
+[ECOUrl "https://www.chess.com/openings/Queens-Gambit-Declined-Exchange-Variation-4...exd5"]
+[UTCDate "2024.12.18"]
+[UTCTime "16:17:21"]
+[WhiteElo "901"]
+[BlackElo "926"]
+[TimeControl "1/259200"]
+[Termination "Uchihamadara_169 won by resignation"]
+[StartTime "16:17:21"]
+[EndDate "2024.12.24"]
+[EndTime "16:54:13"]
+[Link "https://www.chess.com/game/daily/8f17a036-bd5b-11ef-b146-ab4ae601000b"]
+
+1. d4 d5 2. c4 e6 3. cxd5 exd5 4. Nc3 Nf6 5. e3 g6 6. h3 Bg7 7. g4 Nc6 8. Bg2
+O-O 9. Nf3 Bd7 10. Ng5 a6 11. Qf3 Nb4 12. Bd2 Nc2+ 13. Ke2 Nxa1 14. Rxa1 h6 15.
+Nge4 dxe4 16. Nxe4 Bc6 17. Nxf6+ Kh8 18. d5 Bb5+ 19. Ke1 Bxf6 20. e4 Re8 21.
+Bc3 Bxc3+ 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.01.04"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "KaranBhise12"]
+[Result "1-0"]
+[CurrentPosition "5r2/p1p3k1/2q3p1/6Pp/1p1P2bP/8/PPP1r3/RN1K3R b - -"]
+[Timezone "UTC"]
+[ECO "B07"]
+[ECOUrl "https://www.chess.com/openings/Pirc-Defense-Harmonist-Variation-2...Nf6"]
+[UTCDate "2025.01.04"]
+[UTCTime "16:08:03"]
+[WhiteElo "436"]
+[BlackElo "432"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "16:08:03"]
+[EndDate "2025.01.04"]
+[EndTime "16:09:58"]
+[Link "https://www.chess.com/game/live/13b3be47-cab6-11ef-8ebc-eb8c0301000f"]
+
+1. e4 d6 2. f4 Nf6 3. Nf3 g6 4. Bc4 Bg7 5. d3 O-O 6. Ng5 e5 7. fxe5 dxe5 8.
+Nxf7 Qd7 9. Ng5+ Kh8 10. Nf7+ Kg8 11. Nh6+ Kh8 12. Nf5 b5 13. Bd5 Nc6 14. Bxc6
+Qxc6 15. Nxg7 Kxg7 16. g4 h5 17. g5 Ng4 18. h3 Ne3 19. Bxe3 b4 20. h4 Bg4 21.
+Qd2 Rae8 22. Bf4 Re7 23. Bxe5+ Rxe5 24. d4 Rxe4+ 25. Qe2 Rxe2+ 26. Kd1 1-0
+
+[Event ""]
+[Site "Chess.com"]
+[Date "2024.12.04"]
+[Round "-"]
+[White "heter22"]
+[Black "Uchihamadara_169"]
+[Result "1-0"]
+[CurrentPosition "2r5/2PK2k1/6p1/5p1p/7P/R2P1PP1/8/8 b - - 4 52"]
+[Timezone "UTC"]
+[ECO "C50"]
+[ECOUrl "https://www.chess.com/openings/Giuoco-Piano-Game-Four-Knights-Game"]
+[UTCDate "2024.12.04"]
+[UTCTime "17:37:55"]
+[WhiteElo "1154"]
+[BlackElo "938"]
+[TimeControl "1/259200"]
+[Termination "heter22 won by resignation"]
+[StartTime "17:37:55"]
+[EndDate "2025.01.10"]
+[EndTime "15:29:27"]
+[Link "https://www.chess.com/game/daily/7eadb0be-b266-11ef-8d41-9be08201000b"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 Nf6 5. Ng5 O-O 6. O-O d6 7. d3 h6 8. Nf3
+Bg4 9. h3 Bxf3 10. Qxf3 Nd4 11. Qd1 Bb4 12. Bd2 Bxc3 13. Bxc3 d5 14. exd5 Nxd5
+15. Bxd4 exd4 16. Qf3 c6 17. Rfe1 b5 18. Bb3 Nb4 19. Re2 a5 20. a3 Nd5 21. Rae1
+a4 22. Bxd5 cxd5 23. Re5 b4 24. Rxd5 Qc7 25. Rxd4 bxa3 26. Rc4 Qb6 27. bxa3 Qb2
+28. Ree4 Qxa3 29. Qf4 Qa1+ 30. Kh2 a3 31. Rc7 a2 32. Ra4 Rxa4 33. Qxa4 Qb2 34.
+Ra7 Qb8+ 35. g3 Qb1 36. Qxa2 Qxa2 37. Rxa2 Rc8 38. Kg2 f5 39. Kf3 Kf7 40. Kf4
+g6 41. c4 Kf6 42. f3 h5 43. Ra6+ Kg7 44. h4 Kh6 45. Ra5 Re8 46. c5 Rd8 47. Ra3
+Rd4+ 48. Ke5 Rb4 49. c6 Rb8 50. c7 Rc8 51. Kd6 Kg7 52. Kd7 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.01.14"]
+[Round "-"]
+[White "knowwon"]
+[Black "Uchihamadara_169"]
+[Result "1-0"]
+[CurrentPosition "r3k2Q/p2b4/5Q2/1B6/8/P7/1P3PP1/R1B1K2R b KQ -"]
+[Timezone "UTC"]
+[ECO "D20"]
+[ECOUrl "https://www.chess.com/openings/Queens-Gambit-Accepted-Old-Variation-3...Nf6-4.Bxc4"]
+[UTCDate "2025.01.14"]
+[UTCTime "14:36:23"]
+[WhiteElo "445"]
+[BlackElo "445"]
+[TimeControl "60"]
+[Termination "knowwon won by checkmate"]
+[StartTime "14:36:23"]
+[EndDate "2025.01.14"]
+[EndTime "14:38:22"]
+[Link "https://www.chess.com/game/live/edc60c1b-d284-11ef-a452-f008b801000f"]
+
+1. d4 d5 2. c4 Nf6 3. e3 dxc4 4. Bxc4 Nc6 5. a3 e6 6. Nc3 g6 7. Nf3 Bg7 8. Qc2
+O-O 9. h4 Na5 10. Bd3 b5 11. Bxb5 c6 12. Bd3 c5 13. h5 cxd4 14. exd4 Nd5 15.
+hxg6 Nxc3 16. gxh7+ Kh8 17. Qxc3 Bxd4 18. Nxd4 Nc6 19. Nxc6+ Qd4 20. Qxd4+ e5
+21. Nxe5 f6 22. Ng6+ Kg7 23. Nxf8 Kxf8 24. Qxf6+ Ke8 25. Bb5+ Bd7 26. h8=Q# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.01.16"]
+[Round "-"]
+[White "vigneshtamilmaran"]
+[Black "Uchihamadara_169"]
+[Result "1-0"]
+[CurrentPosition "k2r4/pQp2ppp/8/4P3/5P2/P7/4r1PP/1R4K1 b - -"]
+[Timezone "UTC"]
+[ECO "D07"]
+[ECOUrl "https://www.chess.com/openings/Queens-Gambit-Declined-Chigorin-Janowski-Variation-4...Nf6-5.e4-Bg4"]
+[UTCDate "2025.01.16"]
+[UTCTime "15:41:18"]
+[WhiteElo "452"]
+[BlackElo "450"]
+[TimeControl "60"]
+[Termination "vigneshtamilmaran won by checkmate"]
+[StartTime "15:41:18"]
+[EndDate "2025.01.16"]
+[EndTime "15:43:07"]
+[Link "https://www.chess.com/game/live/53e2f75b-d420-11ef-a8a0-63dea601000f"]
+
+1. d4 d5 2. c4 dxc4 3. Nc3 Nc6 4. e4 Nf6 5. Nf3 Bg4 6. Be2 Bxf3 7. Bxf3 e6 8.
+Qa4 Bb4 9. a3 Bxc3+ 10. bxc3 b5 11. Qxb5 Qd7 12. Qxc4 e5 13. O-O exd4 14. Rd1
+Ne5 15. Qe2 Nxf3+ 16. Qxf3 dxc3 17. Rxd7 Kxd7 18. Qxc3 Rad8 19. Bg5 Kc8 20. e5
+Ne4 21. Qe3 Nxg5 22. Qxg5 Rd5 23. Qf5+ Kb8 24. Rb1+ Ka8 25. f4 Rhd8 26. Qc2 Rd2
+27. Qb3 Re2 28. Qb7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.01.27"]
+[Round "-"]
+[White "Steffo23177"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "r4rk1/ppp1bppn/8/4p1N1/2p1P3/7R/PP3PPP/n1Bq2K1 w - -"]
+[Timezone "UTC"]
+[ECO "C44"]
+[ECOUrl "https://www.chess.com/openings/Kings-Pawn-Opening-Kings-Knight-Variation-2...Nc6"]
+[UTCDate "2025.01.27"]
+[UTCTime "18:28:48"]
+[WhiteElo "457"]
+[BlackElo "490"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won by checkmate"]
+[StartTime "18:28:48"]
+[EndDate "2025.01.27"]
+[EndTime "18:29:54"]
+[Link "https://www.chess.com/game/live/8d0ed55f-dcdc-11ef-9741-86e43b01000f"]
+
+1. e4 e5 2. Nf3 Nc6 3. Ng5 Nf6 4. Qf3 Be7 5. Bc4 O-O 6. Qh3 h6 7. Bd3 hxg5 8.
+Bc4 Nh7 9. O-O d5 10. Re1 Bxh3 11. Re3 dxc4 12. Rxh3 Nd4 13. d3 Nxc2 14. Nd2
+Nxa1 15. Nf3 Qxd3 16. Nxg5 Qd1# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.01.31"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "ARavinth1"]
+[Result "0-1"]
+[CurrentPosition "rnb1k1nr/pppp1ppp/1b2p3/8/4P3/2NP1NP1/PPP2qBP/R1BQK2R w KQkq -"]
+[Timezone "UTC"]
+[ECO "C00"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-Knight-Variation"]
+[UTCDate "2025.01.31"]
+[UTCTime "06:53:09"]
+[WhiteElo "483"]
+[BlackElo "510"]
+[TimeControl "60"]
+[Termination "ARavinth1 won by checkmate"]
+[StartTime "06:53:09"]
+[EndDate "2025.01.31"]
+[EndTime "06:53:20"]
+[Link "https://www.chess.com/game/live/07d6496f-dfa0-11ef-98af-ea9b0101000f"]
+
+1. e4 e6 2. Nf3 Bc5 3. Nc3 Qe7 4. d3 Bb6 5. g3 Qc5 6. Bg2 Qxf2# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.05"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "YOU-CALL-ME-SD"]
+[Result "1-0"]
+[CurrentPosition "4k3/p1K5/8/8/P7/2Prp3/3r3P/8 b - -"]
+[Timezone "UTC"]
+[ECO "C47"]
+[ECOUrl "https://www.chess.com/openings/Four-Knights-Game-Glek-Variation-4...Bb4-5.Bg2"]
+[UTCDate "2025.02.05"]
+[UTCTime "16:48:39"]
+[WhiteElo "470"]
+[BlackElo "455"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "16:48:39"]
+[EndDate "2025.02.05"]
+[EndTime "16:50:52"]
+[Link "https://www.chess.com/game/live/0ce5d49a-e3e1-11ef-ac49-35f38001000f"]
+
+1. e4 e5 2. Nc3 Nc6 3. Nf3 Nf6 4. g3 Bb4 5. Bg2 Bxc3 6. dxc3 Nxe4 7. Ng5 Nxg5
+8. Bxg5 f6 9. Be3 d6 10. f4 Bf5 11. g4 O-O 12. gxf5 Qd7 13. Bd5+ Kh8 14. fxe5
+fxe5 15. Qe2 Rxf5 16. Be4 Rff8 17. Bxc6 Qxc6 18. Bg5 Qd7 19. Rg1 Qc6 20. Qg4 h6
+21. Be7 Rf7 22. Qg6 Qe8 23. Bf6 gxf6 24. Qxh6+ Rh7 25. Rg8+ Kxg8 26. Qxf6 Qf7
+27. Qxf7+ Kxf7 28. O-O-O Rg8 29. Rf1+ Ke8 30. c4 Rf8 31. b4 Rxf1+ 32. Kb2 Rhf7
+33. a4 R7f2 34. Kb3 Re1 35. c3 Re3 36. c5 dxc5 37. bxc5 Rd3 38. Kc4 Rfd2 39. c6
+bxc6 40. Kc5 e4 41. Kxc6 e3 42. Kxc7 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.05"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "AstraSzczupak"]
+[Result "1-0"]
+[CurrentPosition "rnb1kbnr/pppp1ppp/8/4P2q/3p4/3B1N2/PPP2PPP/RNBQ1RK1 b kq -"]
+[Timezone "UTC"]
+[ECO "C21"]
+[ECOUrl "https://www.chess.com/openings/Center-Game-Accepted-Kieseritzky-Variation"]
+[UTCDate "2025.02.05"]
+[UTCTime "17:02:19"]
+[WhiteElo "486"]
+[BlackElo "488"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won - game abandoned"]
+[StartTime "17:02:19"]
+[EndDate "2025.02.05"]
+[EndTime "17:03:14"]
+[Link "https://www.chess.com/game/live/f5b505ea-e3e2-11ef-89d5-3e587701000f"]
+
+1. d4 e5 2. e4 exd4 3. Nf3 Qf6 4. e5 Qf5 5. Bd3 Qh5 6. O-O 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.05"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "zamander"]
+[Result "0-1"]
+[CurrentPosition "6k1/pp3ppp/7r/8/5P2/7K/5P1P/6r1 w - -"]
+[Timezone "UTC"]
+[ECO "B12"]
+[ECOUrl "https://www.chess.com/openings/Caro-Kann-Defense-2.d4-d5"]
+[UTCDate "2025.02.05"]
+[UTCTime "17:03:31"]
+[WhiteElo "478"]
+[BlackElo "504"]
+[TimeControl "60"]
+[Termination "zamander won by checkmate"]
+[StartTime "17:03:31"]
+[EndDate "2025.02.05"]
+[EndTime "17:05:08"]
+[Link "https://www.chess.com/game/live/20c49452-e3e3-11ef-bcbb-3c4d7301000f"]
+
+1. e4 c6 2. d4 d5 3. Nf3 dxe4 4. Nc3 exf3 5. gxf3 Nf6 6. Bc4 Bf5 7. Bg5 e6 8.
+Bxf6 Qxf6 9. Qe2 Bb4 10. O-O-O Bxc3 11. bxc3 O-O 12. d5 cxd5 13. Bb3 Nc6 14. c4
+Na5 15. cxd5 Nxb3+ 16. cxb3 exd5 17. Rxd5 Qa1+ 18. Kd2 Qxh1 19. Rxf5 Qb1 20.
+Rd5 Qxa2+ 21. Ke3 Qxb3+ 22. Kd2 Qxd5+ 23. Qd3 Qxd3+ 24. Kxd3 Rad8+ 25. Ke2
+Rfe8+ 26. Kf1 Rd1+ 27. Kg2 Re6 28. Kg3 Rg6+ 29. Kh3 Rdg1 30. f4 Rh6# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.06"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "SemajID1"]
+[Result "0-1"]
+[CurrentPosition "3R1rk1/pp5p/6p1/8/7P/2N5/PP3rqK/8 w - -"]
+[Timezone "UTC"]
+[ECO "C21"]
+[ECOUrl "https://www.chess.com/openings/Center-Game"]
+[UTCDate "2025.02.06"]
+[UTCTime "16:17:39"]
+[WhiteElo "517"]
+[BlackElo "534"]
+[TimeControl "60"]
+[Termination "SemajID1 won by checkmate"]
+[StartTime "16:17:39"]
+[EndDate "2025.02.06"]
+[EndTime "16:19:42"]
+[Link "https://www.chess.com/game/live/e25ce46d-e4a5-11ef-8960-bf4bd201000f"]
+
+1. e4 e5 2. d4 Nf6 3. dxe5 Nxe4 4. Bd3 Nc5 5. Nf3 Qe7 6. O-O Nxd3 7. Bd2 Nxe5
+8. Re1 Nbc6 9. Nxe5 Nxe5 10. Bf4 d6 11. c4 f6 12. c5 Bg4 13. f3 Bd7 14. Bxe5
+fxe5 15. cxd6 cxd6 16. f4 g6 17. fxe5 dxe5 18. Re2 Bg7 19. Qe1 O-O 20. Rxe5
+Bxe5 21. Nc3 Rae8 22. Qd1 Qb4 23. Qxd7 Bd4+ 24. Qxd4 Qxd4+ 25. Kh1 Re7 26. h4
+Ref7 27. Kh2 Qg4 28. Rd1 Rf2 29. Rd8 Qxg2# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.06"]
+[Round "-"]
+[White "Freddi433"]
+[Black "Uchihamadara_169"]
+[Result "1-0"]
+[CurrentPosition "4kr2/6pp/8/3Q1p2/8/5P2/PPP2P1P/2K1R3 b - -"]
+[Timezone "UTC"]
+[ECO "A40"]
+[ECOUrl "https://www.chess.com/openings/Englund-Gambit-2.dxe5"]
+[UTCDate "2025.02.06"]
+[UTCTime "17:05:01"]
+[WhiteElo "515"]
+[BlackElo "478"]
+[TimeControl "60"]
+[Termination "Freddi433 won by checkmate"]
+[StartTime "17:05:01"]
+[EndDate "2025.02.06"]
+[EndTime "17:06:39"]
+[Link "https://www.chess.com/game/live/807fc637-e4ac-11ef-92f0-c442db01000f"]
+
+1. d4 e5 2. dxe5 d5 3. Nf3 Bg4 4. Nbd2 Nc6 5. e4 dxe4 6. Nxe4 Bxf3 7. Qxf3 Bb4+
+8. Bd2 Bxd2+ 9. Nxd2 f6 10. O-O-O Nxe5 11. Qxb7 Rb8 12. Qxa7 Nh6 13. Nf3 O-O
+14. Rxd8 Rbxd8 15. Qxc7 Nxf3 16. gxf3 f5 17. Bb5 Rf7 18. Qxd8+ Rf8 19. Be8 Nf7
+20. Bxf7+ Kxf7 21. Qd5+ Ke8 22. Re1# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.06"]
+[Round "-"]
+[White "aani22"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "2r4k/2P4p/pn3np1/1p6/1b5P/1B2K3/PP1r1P2/2R5 w - -"]
+[Timezone "UTC"]
+[ECO "B01"]
+[ECOUrl "https://www.chess.com/openings/Scandinavian-Defense-Closed-2...dxe4-3.Nxe4"]
+[UTCDate "2025.02.06"]
+[UTCTime "17:08:53"]
+[WhiteElo "468"]
+[BlackElo "478"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "17:08:53"]
+[EndDate "2025.02.06"]
+[EndTime "17:10:56"]
+[Link "https://www.chess.com/game/live/0a8d9248-e4ad-11ef-a732-e5ae4501000f"]
+
+1. e4 d5 2. Nc3 dxe4 3. Nxe4 e5 4. Nf3 Bf5 5. Bc4 Bxe4 6. O-O Bxf3 7. gxf3 Be7
+8. d3 Nc6 9. Be3 e4 10. dxe4 a6 11. Qd3 b5 12. Bb3 Qxd3 13. cxd3 Nf6 14. Rad1
+O-O 15. d4 Bb4 16. d5 Nb8 17. d6 Nbd7 18. dxc7 Rac8 19. Rc1 Ne8 20. Bb6 Nxb6
+21. Rc2 Kh8 22. Rfc1 f5 23. exf5 Rxf5 24. f4 Rxf4 25. Kg2 Rg4+ 26. Kf3 Nf6 27.
+h3 Rg5 28. h4 Rf5+ 29. Ke3 g6 30. Rd2 Re5+ 31. Kd4 Rd5+ 32. Ke3 Rxd2 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.10"]
+[Round "-"]
+[White "alea0iacta0est"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "5k2/ppp4p/2n5/8/8/1KP1P3/2B2PPP/3r4 w - -"]
+[Timezone "UTC"]
+[ECO "A40"]
+[ECOUrl "https://www.chess.com/openings/Englund-Gambit"]
+[UTCDate "2025.02.10"]
+[UTCTime "16:25:12"]
+[WhiteElo "522"]
+[BlackElo "551"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "16:25:12"]
+[EndDate "2025.02.10"]
+[EndTime "16:27:22"]
+[Link "https://www.chess.com/game/live/9a81cdef-e7cb-11ef-92f0-c442db01000f"]
+
+1. d4 e5 2. Nf3 d5 3. Nxe5 Bd6 4. Nxf7 Kxf7 5. Be3 Nf6 6. c4 dxc4 7. d5 Nxd5 8.
+Qxd5+ Be6 9. Qh5+ Kg8 10. Nc3 Nc6 11. O-O-O Bb4 12. Rxd8+ Rxd8 13. Ne4 Bd5 14.
+Nf6+ gxf6 15. Qg4+ Kf8 16. Bh6+ Kf7 17. Qg7+ Ke6 18. e3 c3 19. bxc3 Ba3+ 20.
+Kc2 Bxa2 21. Bd3 Bd5 22. Qg4+ Kf7 23. Bf5 Ne5 24. Qg7+ Ke8 25. Qxf6 Rf8 26.
+Qxf8+ Bxf8 27. Bxf8 Kxf8 28. Rd1 Bb3+ 29. Kxb3 Rxd1 30. Bc2 Nc6 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.11"]
+[Round "-"]
+[White "Varuntripthi"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "rnb4r/p4kpp/3q4/1B1n4/8/2N2N2/PPP2PPP/R2QR1K1 w - -"]
+[Timezone "UTC"]
+[ECO "C23"]
+[ECOUrl "https://www.chess.com/openings/Bishops-Opening"]
+[UTCDate "2025.02.11"]
+[UTCTime "16:43:41"]
+[WhiteElo "527"]
+[BlackElo "566"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "16:43:41"]
+[EndDate "2025.02.11"]
+[EndTime "16:45:15"]
+[Link "https://www.chess.com/game/live/59b5152f-e897-11ef-8298-f181db01000f"]
+
+1. e4 e5 2. Bc4 d5 3. exd5 e4 4. Nc3 f5 5. d3 c6 6. dxe4 cxd5 7. exd5 f4 8.
+Bxf4 Bd6 9. Bxd6 Qxd6 10. Nf3 Nf6 11. O-O b5 12. Re1+ Kf7 13. Bxb5 Nxd5 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.16"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "aalxtkchk"]
+[Result "0-1"]
+[CurrentPosition "2k4r/ppp2p1p/5p2/8/2b5/4b3/PPPN1P2/R1K1q3 w - -"]
+[Timezone "UTC"]
+[ECO "B00"]
+[ECOUrl "https://www.chess.com/openings/Nimzowitsch-Defense-Scandinavian-Variation-3.exd5"]
+[UTCDate "2025.02.16"]
+[UTCTime "15:52:48"]
+[WhiteElo "647"]
+[BlackElo "666"]
+[TimeControl "60"]
+[Termination "aalxtkchk won by checkmate"]
+[StartTime "15:52:48"]
+[EndDate "2025.02.16"]
+[EndTime "15:54:45"]
+[Link "https://www.chess.com/game/live/11e10b09-ec7e-11ef-9d1b-917b0f01000f"]
+
+1. d4 d5 2. e4 Nc6 3. exd5 Nxd4 4. Be3 Qxd5 5. Bxd4 Qe4+ 6. Be2 Qxg2 7. Bf3 Qg6
+8. Ne2 Nf6 9. Rg1 Qh6 10. Be3 g5 11. Bxg5 Qxh2 12. Rg2 Qh1+ 13. Rg1 Qxf3 14.
+Bxf6 exf6 15. Kf1 Bc5 16. Qe1 Qh3+ 17. Rg2 Qh1+ 18. Ng1+ Be6 19. Ke2 Qxg2 20.
+Nf3 O-O-O 21. Qd2 Bc4+ 22. Kd1 Qf1+ 23. Ne1 Rxd2+ 24. Kxd2 Qe2+ 25. Kc1 Be3+
+26. Nd2 Qxe1# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.25"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "Clerisson1"]
+[Result "1-0"]
+[CurrentPosition "r6Q/pp4Q1/3kp3/4n3/8/8/P1P2P2/4K3 b - -"]
+[Timezone "UTC"]
+[ECO "C10"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-Rubinstein-Variation-4.Nxe4-Nf6-5.Nxf6-gxf6-6.Nf3"]
+[UTCDate "2025.02.25"]
+[UTCTime "16:15:10"]
+[WhiteElo "608"]
+[BlackElo "578"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "16:15:10"]
+[EndDate "2025.02.25"]
+[EndTime "16:17:26"]
+[Link "https://www.chess.com/game/live/afaa9a08-f393-11ef-bed6-e01ec701000f"]
+
+1. d4 e6 2. e4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Nxf6+ gxf6 6. Nf3 c5 7. g4 f5 8.
+Bg5 Qb6 9. Bf6 Rg8 10. dxc5 Qxc5 11. gxf5 Qxf5 12. Bg5 Qg6 13. Bd3 Qg7 14. O-O
+Qxb2 15. Kh1 Be7 16. Qe2 Bxg5 17. Nxg5 Qg7 18. Rg1 h6 19. Nxe6 Qxg1+ 20. Rxg1
+Rxg1+ 21. Kxg1 Bxe6 22. Bf5 Kf8 23. Bxe6 fxe6 24. Qh5 Nc6 25. Qxh6+ Ke7 26.
+Qh7+ Kd6 27. h4 Ne5 28. Qg7 Nf3+ 29. Kf1 Nd2+ 30. Ke1 Nc4 31. h5 Nb2 32. h6 Nc4
+33. h7 Ne5 34. h8=Q 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.02.26"]
+[Round "-"]
+[White "epdemirtas"]
+[Black "Uchihamadara_169"]
+[Result "1-0"]
+[CurrentPosition "6N1/1p5p/p7/8/1R2R3/P5Pk/5P1P/6K1 b - -"]
+[Timezone "UTC"]
+[ECO "C25"]
+[ECOUrl "https://www.chess.com/openings/Vienna-Game"]
+[UTCDate "2025.02.26"]
+[UTCTime "19:03:09"]
+[WhiteElo "596"]
+[BlackElo "593"]
+[TimeControl "60"]
+[Termination "epdemirtas won on time"]
+[StartTime "19:03:09"]
+[EndDate "2025.02.26"]
+[EndTime "19:05:22"]
+[Link "https://www.chess.com/game/live/519e30d3-f474-11ef-bc3a-7466d501000f"]
+
+1. e4 e5 2. Nc3 d5 3. exd5 f5 4. g3 e4 5. Bg2 Bb4 6. Nge2 c6 7. d3 cxd5 8. a3
+Bxc3+ 9. bxc3 d4 10. O-O dxc3 11. Nxc3 Bd7 12. dxe4 fxe4 13. Bxe4 Nc6 14. Re1
+Nf6 15. Bxc6+ Kf7 16. Bxd7 Nxd7 17. Bb2 Nc5 18. Qxd8 Raxd8 19. Nb5 a6 20. Nc7
+Ne6 21. Nxe6 Rd2 22. Nxg7 Rg8 23. Nf5 Rxc2 24. Nh6+ Kg6 25. Nxg8 Rxb2 26. Re6+
+Kf5 27. Rae1 Rb1 28. Rxb1 Kg4 29. Rb4+ Kh3 30. Ree4 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.03.01"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "Rakesh2018a"]
+[Result "1-0"]
+[CurrentPosition "r2q1rk1/pp3pQp/2p1p3/3P1b2/2P1nP2/3B1N2/P6P/5KR1 b - -"]
+[Timezone "UTC"]
+[ECO "D00"]
+[ECOUrl "https://www.chess.com/openings/Queens-Pawn-Opening-Blackmar-Gambit-2...dxe4"]
+[UTCDate "2025.03.01"]
+[UTCTime "15:03:27"]
+[WhiteElo "576"]
+[BlackElo "531"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won by checkmate"]
+[StartTime "15:03:27"]
+[EndDate "2025.03.01"]
+[EndTime "15:04:35"]
+[Link "https://www.chess.com/game/live/547e24b4-f6ae-11ef-b81c-95e0f101000f"]
+
+1. d4 d5 2. e4 dxe4 3. c4 Nc6 4. d5 Ne5 5. Bf4 Ng6 6. g3 Nxf4 7. gxf4 Bf5 8. f3
+Nf6 9. fxe4 Nxe4 10. Nf3 e6 11. Bd3 Bc5 12. b4 Bxb4+ 13. Nc3 Bxc3+ 14. Kf1 Bxa1
+15. Qxa1 O-O 16. Rg1 c6 17. Qxg7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.03.03"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "nehasarda"]
+[Result "1-0"]
+[CurrentPosition "r3r1k1/p4pp1/3p3p/8/1P1K1P2/P1Q5/1q5P/5R2 b - -"]
+[Timezone "UTC"]
+[ECO "C21"]
+[ECOUrl "https://www.chess.com/openings/Center-Game-Accepted"]
+[UTCDate "2025.03.03"]
+[UTCTime "19:16:06"]
+[WhiteElo "656"]
+[BlackElo "648"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "19:16:06"]
+[EndDate "2025.03.03"]
+[EndTime "19:18:03"]
+[Link "https://www.chess.com/game/live/f49e9966-f863-11ef-ab68-99f71101000f"]
+
+1. d4 e5 2. e4 exd4 3. e5 Nc6 4. f4 Bc5 5. c3 dxc3 6. Nxc3 d6 7. exd6 cxd6 8.
+Bb5 Bd7 9. Bxc6 Bxc6 10. g4 Bxh1 11. Nf3 Bxf3 12. Qxf3 Ne7 13. Qxb7 O-O 14. Qf3
+h6 15. Nd5 Nxd5 16. Qxd5 Re8+ 17. Kd2 Bb4+ 18. Kc2 Qc8+ 19. Kb1 Qxg4 20. a3
+Qg6+ 21. Ka2 Bc5 22. b4 Bb6 23. Be3 Bxe3 24. Rf1 Qf6 25. Qf3 Qe6+ 26. Kb2 Bd4+
+27. Kc2 Qa2+ 28. Kd3 Qb3+ 29. Kxd4 Qb2+ 30. Qc3 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.03.04"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "SriramRaghavan1"]
+[Result "1-0"]
+[CurrentPosition "2k5/1pp1R2p/p1b2nr1/8/3p4/6N1/PPP2PPP/R2Q2K1 b - -"]
+[Timezone "UTC"]
+[ECO "B00"]
+[ECOUrl "https://www.chess.com/openings/Nimzowitsch-Defense-2.d4-e6-3.Nf3-d5-4.e5"]
+[UTCDate "2025.03.04"]
+[UTCTime "15:02:34"]
+[WhiteElo "672"]
+[BlackElo "659"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "15:02:34"]
+[EndDate "2025.03.04"]
+[EndTime "15:04:16"]
+[Link "https://www.chess.com/game/live/b42b40f9-f909-11ef-8ae3-5dd6ad01000f"]
+
+1. d4 d5 2. e4 e6 3. e5 Nc6 4. Nf3 Bd7 5. Bb5 Be7 6. Nc3 a6 7. Bxc6 Bxc6 8. O-O
+Qd7 9. Bg5 Bxg5 10. Nxg5 f6 11. exf6 gxf6 12. Nf3 O-O-O 13. Re1 e5 14. dxe5
+fxe5 15. Nxe5 Qd6 16. Nf7 Qg6 17. Nxh8 d4 18. Nxg6 Rd6 19. Ne4 Rxg6 20. Ng3 Nf6
+21. Re7 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.03.05"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "apolo1224"]
+[Result "0-1"]
+[CurrentPosition "r3k2r/p1p2ppp/3p4/1p1Pp3/6PP/5n1q/5P2/5RK1 w kq -"]
+[Timezone "UTC"]
+[ECO "B07"]
+[ECOUrl "https://www.chess.com/openings/Pirc-Defense-Maroczy-Defense"]
+[UTCDate "2025.03.05"]
+[UTCTime "16:50:52"]
+[WhiteElo "630"]
+[BlackElo "650"]
+[TimeControl "60"]
+[Termination "apolo1224 won by checkmate"]
+[StartTime "16:50:52"]
+[EndDate "2025.03.05"]
+[EndTime "16:52:32"]
+[Link "https://www.chess.com/game/live/ffd2886e-f9e1-11ef-a628-7d73c201000f"]
+
+1. d4 e5 2. e4 d6 3. d5 Nf6 4. Nc3 Bg4 5. Bg5 Bxd1 6. Bxf6 Qxf6 7. Nxd1 Na6 8.
+Ne3 Be7 9. Nf3 Nc5 10. Ng4 Qg6 11. h3 Qxe4+ 12. Be2 Qxc2 13. Rd1 Qxb2 14. Ne3
+Qxa2 15. Nc4 b5 16. Na5 Qxa5+ 17. Rd2 Bg5 18. O-O Bxd2 19. Nxd2 Qxd2 20. g4
+Qxe2 21. Kh1 Qf3+ 22. Kg1 Ne4 23. Kh2 Ng5 24. h4 Qh3+ 25. Kg1 Nf3# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.03.07"]
+[Round "-"]
+[White "Kipifrizt"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "2k1r2r/pp3ppp/8/3p4/3P4/5qBP/PP2PKP1/8 w - -"]
+[Timezone "UTC"]
+[ECO "A02"]
+[ECOUrl "https://www.chess.com/openings/Birds-Opening-Froms-Gambit-2.fxe5-d6-3.exd6"]
+[UTCDate "2025.03.07"]
+[UTCTime "18:03:39"]
+[WhiteElo "639"]
+[BlackElo "662"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "18:03:39"]
+[EndDate "2025.03.07"]
+[EndTime "18:05:49"]
+[Link "https://www.chess.com/game/live/7f375b58-fb7e-11ef-ac41-a9c46501000f"]
+
+1. f4 e5 2. fxe5 d5 3. exd6 cxd6 4. Nc3 d5 5. Nf3 Bb4 6. Na4 Bd7 7. c3 Bxa4 8.
+cxb4 Bxd1 9. Kxd1 Nc6 10. d4 Nxb4 11. Be3 Qc8 12. Ke1 Nc2+ 13. Kf2 Nxa1 14. Bd2
+Nc2 15. Bc3 Nf6 16. Ne5 Ng4+ 17. Kg1 Qf5 18. Nf3 Nce3 19. h3 Nxf1 20. Kxf1 Qb1+
+21. Ne1 Ne3+ 22. Kf2 Ng4+ 23. Kg3 Qe4 24. Nf3 Ne3 25. Bd2 Qg6+ 26. Kf2 Nc2 27.
+Bf4 O-O-O 28. Bg3 Rde8 29. Re1 Nxe1 30. Nxe1 Qf6+ 31. Nf3 Qxf3+ 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.03.15"]
+[Round "-"]
+[White "MrSlone23"]
+[Black "Uchihamadara_169"]
+[Result "1-0"]
+[CurrentPosition "1r2rk2/p1R3Qp/8/8/3p4/3P4/PP3PPP/4R1K1 b - - 6 27"]
+[Timezone "UTC"]
+[ECO "B01"]
+[ECOUrl "https://www.chess.com/openings/Scandinavian-Defense-2.exd5-e5-3.dxe6"]
+[UTCDate "2025.03.15"]
+[UTCTime "15:30:37"]
+[WhiteElo "2362"]
+[BlackElo "675"]
+[TimeControl "60"]
+[Termination "MrSlone23 won by checkmate"]
+[StartTime "15:30:37"]
+[EndDate "2025.03.15"]
+[EndTime "15:31:47"]
+[Link "https://www.chess.com/game/live/71bc07c2-01b2-11f0-a9ba-6cfe544c0428"]
+
+1. e4 d5 2. exd5 e5 3. dxe6 fxe6 4. Nf3 e5 5. Bc4 Bd6 6. d3 Nc6 7. Bg5 Qd7 8.
+Nc3 Nf6 9. Bxf6 gxf6 10. Ne4 Qe6 11. Bxe6 Bxe6 12. Nxf6+ Kf7 13. Ne4 Bd5 14.
+Nxd6+ cxd6 15. O-O Bxf3 16. Qxf3+ Ke6 17. c3 Nd4 18. cxd4 exd4 19. Qxb7 Rab8
+20. Qe4+ Kd7 21. Rac1 Rhe8 22. Qc6+ Ke6 23. Rfe1+ Kf6 24. Qxd6+ Kf7 25. Rc7+
+Kg8 26. Qg3+ Kf8 27. Qg7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.03.20"]
+[Round "-"]
+[White "vishnayak"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "3r4/pp6/2k5/5p1p/5N2/4RP2/PPP4P/2Kr4 w - -"]
+[Timezone "UTC"]
+[ECO "C21"]
+[ECOUrl "https://www.chess.com/openings/Center-Game"]
+[UTCDate "2025.03.20"]
+[UTCTime "17:07:12"]
+[WhiteElo "637"]
+[BlackElo "669"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won by checkmate"]
+[StartTime "17:07:12"]
+[EndDate "2025.03.20"]
+[EndTime "17:09:06"]
+[Link "https://www.chess.com/game/live/c404b7dd-05ad-11f0-9bc4-32a76701000f"]
+
+1. e4 e5 2. d4 d5 3. dxe5 dxe4 4. Qxd8+ Kxd8 5. Nc3 Nc6 6. Bg5+ f6 7. exf6 gxf6
+8. Bf4 f5 9. O-O-O+ Bd6 10. Bxd6 cxd6 11. Rxd6+ Bd7 12. Nd5 Nge7 13. Nf6 Rf8
+14. Rxd7+ Kc8 15. Rxe7 Nxe7 16. Nd5 Nxd5 17. Bc4 Rd8 18. Nh3 Nb6 19. Nf4 Nxc4
+20. Ne6 Rd6 21. Nf4 Kc7 22. Re1 Rad8 23. f3 exf3 24. gxf3 h5 25. Re7+ Kc6 26.
+Re1 Ne3 27. Rxe3 Rd1# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.03.21"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "Srikar0408"]
+[Result "0-1"]
+[CurrentPosition "4Q3/p6k/1p4R1/2p5/6p1/8/PP3KPP/8 w - -"]
+[Timezone "UTC"]
+[ECO "C21"]
+[ECOUrl "https://www.chess.com/openings/Center-Game-Accepted"]
+[UTCDate "2025.03.21"]
+[UTCTime "10:45:58"]
+[WhiteElo "670"]
+[BlackElo "668"]
+[TimeControl "60"]
+[Termination "Srikar0408 won on time"]
+[StartTime "10:45:58"]
+[EndDate "2025.03.21"]
+[EndTime "10:48:13"]
+[Link "https://www.chess.com/game/live/ac43ca8a-0641-11f0-9bc4-32a76701000f"]
+
+1. d4 e5 2. e4 exd4 3. e5 d6 4. f4 dxe5 5. Nf3 exf4 6. Bxf4 Bd6 7. Bg5 f6 8.
+Bd2 Qe7+ 9. Be2 Nh6 10. Nxd4 Ng4 11. O-O h5 12. Re1 Qe5 13. Bxg4 hxg4 14. Rxe5+
+Bxe5 15. Ne6 Bxe6 16. Qc1 Bd4+ 17. Kf1 Bc4+ 18. Ke1 O-O 19. c3 Re8+ 20. Kd1
+Be2+ 21. Kc2 Bd3+ 22. Kxd3 Be5 23. Bf4 Nc6 24. Bxe5 fxe5 25. Ke4 Rad8 26. Qg5
+Nd4 27. cxd4 Rxd4+ 28. Ke3 Red8 29. Kf2 Rd2+ 30. Nxd2 Rxd2+ 31. Qxd2 c5 32. Re1
+Kh7 33. Rxe5 g6 34. Qg5 b6 35. Re6 Kg8 36. Qxg6+ Kf8 37. Qe8+ Kg7 38. Rg6+ Kh7
+0-1
+
+[Event ""]
+[Site "Chess.com"]
+[Date "2025.03.13"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "Areeba-Fayyaz-123"]
+[Result "1-0"]
+[CurrentPosition "5rk1/pp4pp/2p3q1/4p3/1NP2rP1/P2P3P/1P3R2/1R2Q1K1 b - - 0 21"]
+[Timezone "UTC"]
+[ECO "C26"]
+[ECOUrl "https://www.chess.com/openings/Bishops-Opening-Berlin-Spielmann-Attack-4...d6"]
+[UTCDate "2025.03.13"]
+[UTCTime "15:51:43"]
+[WhiteElo "909"]
+[BlackElo "1037"]
+[TimeControl "1/259200"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "15:51:43"]
+[EndDate "2025.04.02"]
+[EndTime "15:45:48"]
+[Link "https://www.chess.com/game/daily/0fef2a8a-0023-11f0-a5d3-e64e4801000b"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Bc5 4. d3 d6 5. Bg5 O-O 6. Nf3 Be6 7. Bxe6 fxe6 8.
+O-O Nc6 9. Bxf6 Qxf6 10. a3 d5 11. exd5 exd5 12. Nxd5 Qd6 13. c4 Nd4 14. Nxd4
+Bxd4 15. Rb1 c6 16. Nb4 Qg6 17. g3 Rf5 18. g4 Rf4 19. h3 Raf8 20. Qe1 Bxf2+ 21.
+Rxf2 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.04.13"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "parvax_gamerz"]
+[Result "1-0"]
+[CurrentPosition "4kb2/pp2pB2/2p3p1/5pN1/8/5K1P/PPn2P2/3R4 b - - 1 25"]
+[Timezone "UTC"]
+[ECO "B00"]
+[ECOUrl "https://www.chess.com/openings/Nimzowitsch-Defense-Scandinavian-Bogoljubov-Variation-3...dxe4"]
+[UTCDate "2025.04.13"]
+[UTCTime "16:51:41"]
+[WhiteElo "605"]
+[BlackElo "157"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won by checkmate"]
+[StartTime "16:51:41"]
+[EndDate "2025.04.13"]
+[EndTime "16:53:25"]
+[Link "https://www.chess.com/game/live/92bf7e78-1887-11f0-8731-6cfe544c0428"]
+
+1. e4 d5 2. d4 dxe4 3. Nc3 Nc6 4. Nxe4 Nxd4 5. Nf3 Nxf3+ 6. Qxf3 Qd1+ 7. Kxd1
+h5 8. Bg5 Bg4 9. Qxg4 hxg4 10. h3 gxh3 11. gxh3 Rh5 12. Be2 Rxg5 13. Nxg5 Nh6
+14. Bb5+ c6 15. Bc4 Rd8+ 16. Ke2 Nf5 17. Rad1 Nd4+ 18. Ke3 Nxc2+ 19. Ke2 Nd4+
+20. Ke3 Nc2+ 21. Kf3 Rxd1 22. Rxd1 f6 23. Ne4 f5 24. Ng5 g6 25. Bf7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.04.30"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "Uxiana"]
+[Result "0-1"]
+[CurrentPosition "6k1/4n2p/2p3p1/8/8/2b5/P4PPP/4r1K1 w - - 0 28"]
+[Timezone "UTC"]
+[ECO "C02"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-Advance-Steinitz-Variation-4...Nc6-5.Nf3-Bxc5"]
+[UTCDate "2025.04.30"]
+[UTCTime "17:52:23"]
+[WhiteElo "633"]
+[BlackElo "659"]
+[TimeControl "60"]
+[Termination "Uxiana won by checkmate"]
+[StartTime "17:52:23"]
+[EndDate "2025.04.30"]
+[EndTime "17:54:02"]
+[Link "https://www.chess.com/game/live/dea47fa5-25eb-11f0-8fdc-306a1b01000f"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. Nf3 Nc6 5. dxc5 Bxc5 6. Bb5 Bd7 7. O-O a6 8. Bxc6
+Bxc6 9. Be3 Be7 10. Nd4 f6 11. exf6 Bxf6 12. Nxc6 bxc6 13. Bd4 e5 14. Bc3 d4
+15. Bb4 a5 16. Qh5+ g6 17. Qf3 axb4 18. c4 bxc3 19. bxc3 dxc3 20. Nxc3 Ne7 21.
+Rfd1 O-O 22. Rxd8 Raxd8 23. Rd1 e4 24. Qe2 Bxc3 25. Rxd8 Rxd8 26. Qxe4 Rd1+ 27.
+Qe1 Rxe1# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.05.07"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "topchoico"]
+[Result "0-1"]
+[CurrentPosition "8/pp5p/3p1kp1/8/5P2/2pB1K2/r6P/8 w - - 2 34"]
+[Timezone "UTC"]
+[ECO "C22"]
+[ECOUrl "https://www.chess.com/openings/Center-Game-Accepted-Normal-Variation"]
+[UTCDate "2025.05.07"]
+[UTCTime "06:00:37"]
+[WhiteElo "617"]
+[BlackElo "614"]
+[TimeControl "60"]
+[Termination "topchoico won on time"]
+[StartTime "06:00:37"]
+[EndDate "2025.05.07"]
+[EndTime "06:02:32"]
+[Link "https://www.chess.com/game/live/98ed5ab1-2b08-11f0-b781-09e22c01000f"]
+
+1. d4 e5 2. e4 exd4 3. Qxd4 Nc6 4. Qd1 Nf6 5. Nc3 Bb4 6. Nf3 Nxe4 7. Bd2 Bxc3
+8. Bxc3 Nxc3 9. bxc3 Qe7+ 10. Be2 O-O 11. O-O Re8 12. Re1 Ne5 13. Nxe5 Qxe5 14.
+Bf3 Qxe1+ 15. Qxe1 Rxe1+ 16. Rxe1 g6 17. Re8+ Kg7 18. Re7 d6 19. Bd5 Be6 20.
+Bxe6 Kf6 21. Bh3 Kxe7 22. f4 Re8 23. Kf2 f5 24. Kg3 Kf6 25. c4 Re2 26. a4 Rxc2
+27. Kf3 Rxc4 28. g4 fxg4+ 29. Bxg4 Rxa4 30. Bh3 c5 31. Bf1 c4 32. Be2 c3 33.
+Bd3 Ra2 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.05.07"]
+[Round "-"]
+[White "whareiti13"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "8/pp2kPQ1/5r2/8/2p5/2P5/P4P1P/K5R1 w - - 3 35"]
+[Timezone "UTC"]
+[ECO "C40"]
+[ECOUrl "https://www.chess.com/openings/Kings-Pawn-Opening-Kings-Knight-Variation"]
+[UTCDate "2025.05.07"]
+[UTCTime "15:22:36"]
+[WhiteElo "603"]
+[BlackElo "625"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "15:22:36"]
+[EndDate "2025.05.07"]
+[EndTime "15:24:44"]
+[Link "https://www.chess.com/game/live/1b2bce50-2b57-11f0-b0e3-83087301000f"]
+
+1. e4 e5 2. Nf3 d5 3. exd5 e4 4. Ng1 Qxd5 5. d3 exd3 6. cxd3 Nf6 7. Nf3 Nc6 8.
+Nc3 Qd8 9. Bg5 Bg4 10. Bxf6 Qxf6 11. d4 Bb4 12. Qd2 Nxd4 13. Be2 Nxf3+ 14. Bxf3
+Bxf3 15. gxf3 O-O 16. O-O-O Bxc3 17. bxc3 c5 18. Qc2 Rac8 19. Kb1 Qg5 20. Ka1
+Rc6 21. Rhg1 Rb6 22. Rxg5 f6 23. Rgg1 Re8 24. Qf5 Re5 25. Qg4 Rg5 26. Qh3 Rxg1
+27. Rxg1 g5 28. f4 c4 29. fxg5 Rb5 30. gxf6+ Kf7 31. Qxh7+ Ke6 32. Qg6 Rb6 33.
+f7+ Ke7 34. Qg7 Rf6 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.05.24"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "ChiefVuyo"]
+[Result "1-0"]
+[CurrentPosition "r5k1/1pp4p/p3prp1/4qp2/3P4/7P/P5R1/6K1 b - - 0 30"]
+[Timezone "UTC"]
+[ECO "B00"]
+[ECOUrl "https://www.chess.com/openings/Nimzowitsch-Defense-2.d4-e6-3.Nf3-d5-4.e5"]
+[UTCDate "2025.05.24"]
+[UTCTime "15:57:51"]
+[WhiteElo "806"]
+[BlackElo "789"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "15:57:51"]
+[EndDate "2025.05.24"]
+[EndTime "15:59:56"]
+[Link "https://www.chess.com/game/live/d8db0c19-38b7-11f0-8ca0-7884f401000f"]
+
+1. d4 d5 2. e4 Nc6 3. e5 e6 4. Nf3 Bb4+ 5. Nc3 Bxc3+ 6. bxc3 Bd7 7. Bb5 Nge7 8.
+c4 a6 9. Bxc6 Bxc6 10. cxd5 Bxd5 11. Be3 O-O 12. O-O Nf5 13. Qd3 Bxf3 14. gxf3
+Nxe3 15. Kh1 Nf5 16. Rg1 Qh4 17. f4 Qxf2 18. Rg5 Nh4 19. Rag1 g6 20. Qh3 Nf3
+21. R1g2 Qf1+ 22. Rg1 Nxg1 23. Rxg1 Qc4 24. Qh4 Qxc2 25. f5 Qe4+ 26. Rg2 exf5
+27. e6 fxe6 28. Qf6 Rxf6 29. Kg1 Qe5 30. h3 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.06.01"]
+[Round "-"]
+[White "pawns75"]
+[Black "Uchihamadara_169"]
+[Result "1/2-1/2"]
+[CurrentPosition "3k4/5Q2/4Q3/8/8/8/6PP/6K1 b - - 8 48"]
+[Timezone "UTC"]
+[ECO "C40"]
+[ECOUrl "https://www.chess.com/openings/Kings-Pawn-Opening-Kings-Knight-Elephant-Gambit-3.Nxe5-Bd6-4.d4-dxe4"]
+[UTCDate "2025.06.01"]
+[UTCTime "20:51:27"]
+[WhiteElo "825"]
+[BlackElo "788"]
+[TimeControl "60"]
+[Termination "Game drawn by stalemate"]
+[StartTime "20:51:27"]
+[EndDate "2025.06.01"]
+[EndTime "20:53:33"]
+[Link "https://www.chess.com/game/live/2fead2d2-3f2a-11f0-9421-6ea45201000f"]
+
+1. e4 e5 2. Nf3 d5 3. d4 dxe4 4. Nxe5 Bd6 5. Nc4 Be6 6. Nxd6+ Qxd6 7. Nc3 Nf6
+8. d5 Bd7 9. Bc4 Bf5 10. O-O c6 11. dxc6 Qxd1 12. Rxd1 Nxc6 13. Nd5 Be6 14.
+Nc7+ Ke7 15. Nxa8 Rd8 16. Rxd8 Kxd8 17. Bf4 Bxc4 18. Nc7 Kd7 19. b3 Ba6 20.
+Nxa6 bxa6 21. c4 Nd4 22. Rd1 Kc6 23. Rxd4 Kc5 24. Rd8 Kb4 25. Bb8 Ng4 26. Bxa7
+e3 27. Bxe3 Nxe3 28. fxe3 Ka3 29. Ra8 Kxa2 30. Rxa6+ Kxb3 31. c5 Kc4 32. c6 Kb5
+33. c7 Kxa6 34. c8=Q+ Kb5 35. Qd7+ Kc5 36. Qxf7 Kb4 37. Qxg7 Ka3 38. Qxh7 Kb3
+39. e4 Kc4 40. e5 Kb5 41. e6 Kc6 42. e7 Kd7 43. Qf7 Kd6 44. e8=Q Kc5 45. Qe4
+Kd6 46. Qff5 Kc7 47. Qee6 Kd8 48. Qff7 1/2-1/2
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2025.06.08"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "cetvorka"]
+[Result "1-0"]
+[CurrentPosition "6k1/pp3p1p/2n2qp1/8/3p1p2/P2BB1P1/P5KP/R7 b - - 0 25"]
+[Timezone "UTC"]
+[ECO "C02"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-Advance-Nimzowitsch-System-4...Nc6"]
+[UTCDate "2025.06.08"]
+[UTCTime "19:55:04"]
+[WhiteElo "776"]
+[BlackElo "741"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "19:55:04"]
+[EndDate "2025.06.08"]
+[EndTime "19:57:04"]
+[Link "https://www.chess.com/game/live/785e6bdd-44a2-11f0-84d3-1fe29601000f"]
+
+1. d4 d5 2. e4 e6 3. e5 c5 4. Nf3 Nc6 5. c4 cxd4 6. cxd5 Qxd5 7. Na3 Nxe5 8.
+Nxe5 Qxe5+ 9. Be2 Bxa3 10. bxa3 Bd7 11. O-O Ne7 12. Re1 Nc6 13. g3 O-O 14. Bf4
+Qf6 15. Qd3 e5 16. Bc1 Bf5 17. Qd2 Rfe8 18. Bd3 Bh3 19. Qe2 Rac8 20. Qe4 g6 21.
+f4 exf4 22. Qg2 Bxg2 23. Rxe8+ Rxe8 24. Kxg2 Re3 25. Bxe3 1-0
+
+[Event "78th Thematic Daily Tournament: King's Indian Attack (601-1000) - Round 1"]
+[Site "Chess.com"]
+[Date "2025.06.22"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "Victor_Rivera"]
+[Result "0-1"]
+[SetUp "1"]
+[FEN "rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq - 0 2"]
+[Tournament "https://www.chess.com/tournament/redirect-to/706414"]
+[CurrentPosition "r4rk1/p2q1ppp/1p2pn2/2bp4/5P2/2N3P1/PPP1P1KP/R1BQ1R2 w - - 0 14"]
+[Timezone "UTC"]
+[ECO "A00"]
+[ECOUrl "https://www.chess.com/openings/Kings-Fianchetto-Opening-Indian-Defense-2.Bg2-d5-3.Nf3"]
+[UTCDate "2025.06.22"]
+[UTCTime "23:23:47"]
+[WhiteElo "951"]
+[BlackElo "821"]
+[TimeControl "1/259200"]
+[Termination "Victor_Rivera won on time"]
+[StartTime "23:23:47"]
+[EndDate "2025.07.06"]
+[EndTime "20:52:35"]
+[Link "https://www.chess.com/game/daily/f24f6228-4fbf-11f0-b81a-48ba1b01000b"]
+
+2... Nf6 3. Bg2 b6 4. Nc3 Bf5 5. O-O e6 6. d4 Bd6 7. Ne5 Nbd7 8. f4 O-O 9. Nxd7
+Qxd7 10. Bf3 Bh3 11. Bg2 Bxg2 12. Kxg2 c5 13. dxc5 Bxc5 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.08.25"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "notso_lambda"]
+[Result "0-1"]
+[CurrentPosition "8/5pkp/6p1/8/2K4P/4r1P1/8/8 w - - 0 40"]
+[Timezone "UTC"]
+[ECO "C00"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-Queens-Knight-Variation"]
+[UTCDate "2026.08.25"]
+[UTCTime "19:17:16"]
+[WhiteElo "743"]
+[BlackElo "741"]
+[TimeControl "60"]
+[Termination "notso_lambda won on time"]
+[StartTime "19:17:16"]
+[EndDate "2026.08.25"]
+[EndTime "19:19:10"]
+[Link "https://www.chess.com/game/live/959d171a-a0b9-11f1-8158-7dddcf01000f"]
+
+1. e4 e6 2. Nc3 c6 3. Nf3 d5 4. e5 Bd7 5. d4 Be7 6. Be3 Na6 7. Bd3 Nc7 8. O-O
+Nh6 9. Re1 Nf5 10. Bxf5 exf5 11. g3 g6 12. h4 a6 13. Kg2 O-O 14. Ng5 b5 15. b4
+a5 16. a3 axb4 17. axb4 Rxa1 18. Qxa1 Bc8 19. Qd1 Na6 20. Bf4 Nxb4 21. Qb1 c5
+22. dxc5 Bxc5 23. Be3 Bxe3 24. Rxe3 d4 25. Qxb4 dxe3 26. fxe3 Qd2+ 27. Kf3 Bb7+
+28. Kf4 Qxc2 29. Qxb5 Be4 30. Qd7 Qxc3 31. Nxe4 fxe4 32. Kxe4 Qc4+ 33. Qd4 Rc8
+34. Qxc4 Rxc4+ 35. Kd3 Rc6 36. e6 Kg7 37. e7 Re6 38. Kd4 Rxe7 39. Kc4 Rxe3 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.09.09"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "lahulu37"]
+[Result "1-0"]
+[CurrentPosition "3R3k/p5pp/2Q2p2/2p5/2B5/8/Pr4PP/6K1 b - - 0 28"]
+[Timezone "UTC"]
+[ECO "C28"]
+[ECOUrl "https://www.chess.com/openings/Vienna-Game-Falkbeer-Vienna-Gambit"]
+[UTCDate "2026.09.09"]
+[UTCTime "19:10:31"]
+[WhiteElo "739"]
+[BlackElo "702"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won by checkmate"]
+[StartTime "19:10:31"]
+[EndDate "2026.09.09"]
+[EndTime "19:12:32"]
+[Link "https://www.chess.com/game/live/2054090c-ac82-11f1-8cd6-ece1e601000f"]
+
+1. e4 Nf6 2. Nc3 e5 3. f4 exf4 4. e5 Nd5 5. Nxd5 c5 6. d4 cxd4 7. Bxf4 Qh4+ 8.
+Bg3 Qe4+ 9. Be2 Qxd5 10. Nf3 Nc6 11. O-O Nxe5 12. Nxe5 Qxe5 13. Bxe5 f6 14.
+Bxd4 Be7 15. Bd3 O-O 16. Re1 Bd6 17. c4 b6 18. c5 Bxc5 19. Bc4+ Kh8 20. Bxc5
+bxc5 21. Re7 d6 22. Qxd6 Bb7 23. Rxb7 Rad8 24. Qc6 Rd2 25. Rd7 Rxb2 26. Rad1
+Rfb8 27. Rd8+ Rxd8 28. Rxd8# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.09.11"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "superjuan10"]
+[Result "0-1"]
+[CurrentPosition "1q4k1/5pp1/7p/8/8/K7/8/r7 w - - 9 52"]
+[Timezone "UTC"]
+[ECO "C25"]
+[ECOUrl "https://www.chess.com/openings/Vienna-Game-2...d6"]
+[UTCDate "2026.09.11"]
+[UTCTime "22:29:34"]
+[WhiteElo "742"]
+[BlackElo "760"]
+[TimeControl "60"]
+[Termination "superjuan10 won by checkmate"]
+[StartTime "22:29:34"]
+[EndDate "2026.09.11"]
+[EndTime "22:31:44"]
+[Link "https://www.chess.com/game/live/43a1657e-ae30-11f1-bb1f-e68c2101000f"]
+
+1. e4 d6 2. Nc3 e5 3. d4 Nc6 4. d5 Nb8 5. Be3 Nf6 6. Be2 Bg4 7. Bg5 Bxe2 8.
+Ngxe2 h6 9. Bxf6 Qxf6 10. O-O Be7 11. g4 c6 12. Ng3 cxd5 13. exd5 Nd7 14. Nf5
+Nb6 15. Nb5 Nxd5 16. Nxe7 Qxe7 17. c4 Nb6 18. Nc7+ Qxc7 19. c5 Qxc5 20. b4 Qxb4
+21. Rb1 Qc5 22. Qc2 Qxc2 23. Rfc1 Qxb1 24. Rxb1 O-O 25. Kg2 Rfd8 26. Kf3 Rac8
+27. Ke2 Rc3 28. Rb4 Rc2+ 29. Kd3 Rxa2 30. Rb3 Rxf2 31. Ra3 Rf3+ 32. Kc2 Rxa3
+33. Kb2 Rc8 34. Kxa3 Rc2 35. Kb4 Rxh2 36. Ka5 Rg2 37. Kb5 Rxg4 38. Ka5 Nc4+ 39.
+Kb4 e4 40. Kxc4 e3+ 41. Kd5 e2 42. Kxd6 e1=Q 43. Kc7 Qd1 44. Kb8 Rc4 45. Ka8
+Qd8+ 46. Kxa7 Ra4+ 47. Kxb7 Rb4+ 48. Kc6 Rc4+ 49. Kb5 Rc1 50. Kb4 Qb8+ 51. Ka3
+Ra1# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.09.15"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "Vulcan-Raven"]
+[Result "1-0"]
+[CurrentPosition "b2r4/pkQ2p1p/p6p/4B3/8/2R5/PPP3PP/R5K1 b - - 6 21"]
+[Timezone "UTC"]
+[ECO "C25"]
+[ECOUrl "https://www.chess.com/openings/Vienna-Game"]
+[UTCDate "2026.09.15"]
+[UTCTime "19:16:46"]
+[WhiteElo "773"]
+[BlackElo "737"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won by checkmate"]
+[StartTime "19:16:46"]
+[EndDate "2026.09.15"]
+[EndTime "19:17:59"]
+[Link "https://www.chess.com/game/live/fe4012a9-b139-11f1-bb1f-e68c2101000f"]
+
+1. e4 e5 2. Nc3 Qf6 3. Nf3 Bc5 4. Be2 Qb6 5. O-O Bxf2+ 6. Rxf2 Nh6 7. d4 exd4
+8. Nxd4 Qa6 9. Bxa6 bxa6 10. Nf5 Nc6 11. Nxh6 gxh6 12. e5 Rg8 13. Nd5 Nxe5 14.
+Nxc7+ Kd8 15. Nxa8 Bb7 16. Bf4 d6 17. Bxe5 Bxa8 18. Qxd6+ Kc8 19. Rf3 Rd8 20.
+Rc3+ Kb7 21. Qc7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.09.23"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "DjaTL"]
+[Result "1-0"]
+[CurrentPosition "2r3k1/1p3ppp/4p3/r7/bK2R3/5P2/P6P/R7 b - - 2 30"]
+[Timezone "UTC"]
+[ECO "B01"]
+[ECOUrl "https://www.chess.com/openings/Scandinavian-Defense-Mieses-Kotrc-Main-Line-4.d4"]
+[UTCDate "2026.09.23"]
+[UTCTime "19:51:00"]
+[WhiteElo "729"]
+[BlackElo "733"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "19:51:00"]
+[EndDate "2026.09.23"]
+[EndTime "19:53:10"]
+[Link "https://www.chess.com/game/live/1a00a163-b788-11f1-bb80-3022bd01000f"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nc6 5. Bd2 e6 6. Nd5 Qxd5 7. b3 Qxd4 8.
+Be2 Bb4 9. Bxb4 Qxd1+ 10. Kxd1 Nxb4 11. Nf3 Nf6 12. Kc1 Ne4 13. Nd4 Nxf2 14.
+Rf1 Ne4 15. Nb5 Na6 16. Kb2 O-O 17. Nd4 Nac5 18. Rfe1 a5 19. Bf3 Nd2 20. Re2
+Nxf3 21. gxf3 a4 22. Nb5 axb3 23. Nxc7 Ra7 24. Nb5 Ra5 25. Nc3 bxc2 26. Kxc2
+Bd7 27. Ne4 Ba4+ 28. Kc3 Nxe4+ 29. Rxe4 Rc8+ 30. Kb4 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.09.23"]
+[Round "-"]
+[White "sindres"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "6k1/r5pp/8/1p6/3B3P/2PK2P1/5P2/8 w - - 2 42"]
+[Timezone "UTC"]
+[ECO "C42"]
+[ECOUrl "https://www.chess.com/openings/Petrovs-Defense"]
+[UTCDate "2026.09.23"]
+[UTCTime "20:08:23"]
+[WhiteElo "730"]
+[BlackElo "738"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "20:08:23"]
+[EndDate "2026.09.23"]
+[EndTime "20:10:43"]
+[Link "https://www.chess.com/game/live/87805397-b78a-11f1-b492-d9079701000f"]
+
+1. e4 e5 2. Nf3 Nf6 3. Bc4 Nxe4 4. Nxe5 d5 5. Bd3 Bd6 6. Bxe4 dxe4 7. Nc4 Be6
+8. Nxd6+ Qxd6 9. O-O Qd8 10. d3 Nc6 11. dxe4 f5 12. Nc3 fxe4 13. Qxd8+ Nxd8 14.
+Nxe4 O-O 15. Be3 Re8 16. Rfd1 Bf5 17. Ng3 Bg6 18. Rd3 Bxd3 19. cxd3 Nc6 20. Re1
+Rad8 21. Bg5 Rxe1+ 22. Nf1 Rd5 23. Be3 Rxd3 24. a3 Rdd1 25. g3 Rxf1+ 26. Kg2
+Rg1+ 27. Kf3 Ne5+ 28. Kf4 Nd3+ 29. Kf3 Rge1 30. h4 Rf1 31. Kg2 Rg1+ 32. Kf3
+Ne5+ 33. Ke4 c5 34. Kxe5 c4 35. Ke4 Rd3 36. Kf3 Rgd1 37. Ke2 c3 38. bxc3 b5 39.
+Bxa7 Ra1 40. Kxd3 Rxa3 41. Bd4 Ra7 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.09.23"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "GWDW"]
+[Result "1/2-1/2"]
+[CurrentPosition "1K6/8/2qk4/8/8/8/8/8 b - - 15 63"]
+[Timezone "UTC"]
+[ECO "D00"]
+[ECOUrl "https://www.chess.com/openings/Queens-Pawn-Opening-Blackmar-Diemer-Lemberger-Simple-Variation"]
+[UTCDate "2026.09.23"]
+[UTCTime "20:33:28"]
+[WhiteElo "761"]
+[BlackElo "744"]
+[TimeControl "60"]
+[Termination "Game drawn by timeout vs insufficient material"]
+[StartTime "20:33:28"]
+[EndDate "2026.09.23"]
+[EndTime "20:35:46"]
+[Link "https://www.chess.com/game/live/08de20a5-b78e-11f1-a095-e68c2101000f"]
+
+1. e4 d5 2. Nc3 dxe4 3. Nxe4 e5 4. d4 exd4 5. Bd2 Nc6 6. c3 Nf6 7. Nxf6+ Qxf6
+8. cxd4 Qxd4 9. Be2 Qd5 10. Nf3 Qd8 11. O-O Bg4 12. Re1 Be7 13. h3 O-O 14. hxg4
+Bf6 15. Bb5 Re8 16. Rxe8+ Qxe8 17. Bxc6 Qxc6 18. Bc3 Rd8 19. Bxf6 Rxd1+ 20.
+Rxd1 Qxf6 21. Rd8+ Qxd8 22. Ne5 Qd1+ 23. Kh2 Qd6 24. f4 Qxe5 25. fxe5 Kf8 26.
+Kg3 Ke7 27. Kf3 Ke6 28. a4 Kxe5 29. Ke3 Kd5 30. Kf3 Kc5 31. Kf4 Kb4 32. Kf5 f6
+33. Ke6 Kxa4 34. Kf7 Kb3 35. Kxg7 Kxb2 36. Kxf6 a5 37. Kg7 a4 38. Kxh7 a3 39.
+g5 a2 40. g6 a1=Q 41. g7 Qa8 42. g8=Q Qxg8+ 43. Kxg8 c5 44. g4 c4 45. g5 c3 46.
+g6 c2 47. g7 c1=Q 48. Kf7 Qc7+ 49. Kg6 Qxg7+ 50. Kxg7 Kc3 51. Kf6 b5 52. Ke5 b4
+53. Kd5 b3 54. Kc6 b2 55. Kb5 b1=Q+ 56. Kc5 Qd3 57. Kb6 Qd4+ 58. Kb5 Qc4+ 59.
+Kb6 Kd4 60. Kb7 Kd5 61. Kb6 Kd6 62. Kb7 Qc6+ 63. Kb8 1/2-1/2
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.09.27"]
+[Round "-"]
+[White "Faxrusha"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "r2q1rk1/p5pp/5p2/1p3P1b/4Pb2/PPPp3P/8/R5K1 w - - 0 24"]
+[Timezone "UTC"]
+[ECO "C40"]
+[ECOUrl "https://www.chess.com/openings/Kings-Pawn-Opening-Kings-Knight-Variation"]
+[UTCDate "2026.09.27"]
+[UTCTime "23:13:51"]
+[WhiteElo "789"]
+[BlackElo "788"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won by resignation"]
+[StartTime "23:13:51"]
+[EndDate "2026.09.27"]
+[EndTime "23:15:17"]
+[Link "https://www.chess.com/game/live/19d81389-bac9-11f1-becf-3c44d601000f"]
+
+1. e4 e5 2. Nf3 d5 3. Nc3 d4 4. Nd5 c6 5. Ne3 dxe3 6. dxe3 Nd7 7. Bd3 b5 8. O-O
+Bb7 9. Bd2 Bd6 10. a3 f6 11. b3 Nh6 12. c3 O-O 13. h3 c5 14. Nh4 c4 15. Nf5
+Nxf5 16. exf5 cxd3 17. Bc1 e4 18. Qh5 Ne5 19. f3 exf3 20. gxf3 Nxf3+ 21. Rxf3
+Bxf3 22. e4 Bxh5 23. Bf4 Bxf4 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.09.27"]
+[Round "-"]
+[White "vibucc"]
+[Black "Uchihamadara_169"]
+[Result "1-0"]
+[CurrentPosition "8/5p1p/8/R3p3/8/k1K1P3/5PPP/2N5 b - - 0 35"]
+[Timezone "UTC"]
+[ECO "D08"]
+[ECOUrl "https://www.chess.com/openings/Queens-Gambit-Declined-Albin-Countergambit-3.dxe5"]
+[UTCDate "2026.09.27"]
+[UTCTime "23:50:20"]
+[WhiteElo "856"]
+[BlackElo "861"]
+[TimeControl "60"]
+[Termination "vibucc won by checkmate"]
+[StartTime "23:50:20"]
+[EndDate "2026.09.27"]
+[EndTime "23:52:18"]
+[Link "https://www.chess.com/game/live/331d6648-bace-11f1-bb80-3022bd01000f"]
+
+1. d4 e5 2. dxe5 d5 3. c4 dxc4 4. Qxd8+ Kxd8 5. Nc3 Nd7 6. Nd5 Nc5 7. Be3 Nd7
+8. O-O-O Nxe5 9. Nb6+ Ke8 10. Nxa8 Bf5 11. Nxc7+ Ke7 12. Nd5+ Ke6 13. Nf4+ Kf6
+14. Rd6+ Kg5 15. Ne6+ Kf6 16. Nxf8+ Ke7 17. Rd5 Kxf8 18. Bc5+ Ke8 19. Rxe5+ Be6
+20. e3 Nf6 21. Bxc4 Kd7 22. Nf3 Bxc4 23. Rd1+ Kc6 24. b4 Kb5 25. a3 b6 26. Be7+
+Ka4 27. Kb2 Rc8 28. Bxf6 Bb3 29. Nd4 gxf6 30. Nxb3 fxe5 31. Rd5 Rc3 32. Kxc3
+Kxa3 33. Nc1 a5 34. bxa5 bxa5 35. Rxa5# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.09.28"]
+[Round "-"]
+[White "DrLuwalala"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "8/p1p3pp/1p3k2/8/1P4P1/r4K2/5P1P/8 w - - 0 32"]
+[Timezone "UTC"]
+[ECO "C42"]
+[ECOUrl "https://www.chess.com/openings/Petrovs-Defense-Three-Knights-Game"]
+[UTCDate "2026.09.28"]
+[UTCTime "19:14:02"]
+[WhiteElo "935"]
+[BlackElo "934"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "19:14:02"]
+[EndDate "2026.09.28"]
+[EndTime "19:15:59"]
+[Link "https://www.chess.com/game/live/c3f9df94-bb70-11f1-837b-7ca6b701000f"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nc3 d5 4. Bb5+ Bd7 5. exd5 e4 6. Ne5 Bxb5 7. Nxb5 Qxd5
+8. Nxf7 Qxb5 9. Qe2 Qxe2+ 10. Kxe2 Kxf7 11. d3 exd3+ 12. Kxd3 Bc5 13. Kc4 b6
+14. Bg5 Rd8 15. Rhe1 Rd4+ 16. Kc3 Rd5 17. Bxf6 Kxf6 18. a3 Nc6 19. b4 Bd4+ 20.
+Kb3 Bxa1 21. Rxa1 Nd4+ 22. Kc3 Ne2+ 23. Kc4 Re5 24. Re1 Re4+ 25. Kd3 Rd4+ 26.
+Kxe2 Re8+ 27. Kf1 Rxe1+ 28. Kxe1 Rc4 29. Ke2 Rxc2+ 30. Kf3 Ra2 31. g4 Rxa3+ 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.09.28"]
+[Round "-"]
+[White "MagicSpxxn"]
+[Black "Uchihamadara_169"]
+[Result "1-0"]
+[CurrentPosition "8/4R2p/8/6Q1/7k/4B3/PPP2PPP/6K1 b - - 0 36"]
+[Timezone "UTC"]
+[ECO "C42"]
+[ECOUrl "https://www.chess.com/openings/Petrovs-Defense"]
+[UTCDate "2026.09.28"]
+[UTCTime "19:18:20"]
+[WhiteElo "940"]
+[BlackElo "926"]
+[TimeControl "60"]
+[Termination "MagicSpxxn won by checkmate"]
+[StartTime "19:18:20"]
+[EndDate "2026.09.28"]
+[EndTime "19:20:21"]
+[Link "https://www.chess.com/game/live/5df9b40b-bb71-11f1-b596-8a56cc01000f"]
+
+1. e4 e5 2. Nf3 Nf6 3. Bc4 Nxe4 4. O-O d5 5. Bb3 c5 6. Re1 c4 7. Ba4+ Bd7 8.
+Bxd7+ Qxd7 9. Nxe5 Qd6 10. Nf3 Be7 11. d3 cxd3 12. Qxd3 Bf6 13. Nc3 O-O 14.
+Nxe4 dxe4 15. Qxd6 Re8 16. Nd4 Be5 17. Qc5 Bxd4 18. Qxd4 Nc6 19. Qc4 Rad8 20.
+Be3 Ne5 21. Qxe4 Nc4 22. Qxc4 b6 23. Qc7 g6 24. Qxa7 Kg7 25. Bxb6 Rd7 26. Qxd7
+Rxe1+ 27. Rxe1 Kh6 28. Qd3 Kg5 29. Re3 Kf6 30. Qd4+ Kg5 31. Bc5 Kh6 32. Re7 f6
+33. Qf4+ Kh5 34. Qxf6 g5 35. Be3 Kh4 36. Qxg5# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.10.07"]
+[Round "-"]
+[White "Gm_Sabrecode"]
+[Black "Uchihamadara_169"]
+[Result "1/2-1/2"]
+[CurrentPosition "8/8/8/8/8/1kq5/8/1K6 w - - 28 67"]
+[Timezone "UTC"]
+[ECO "C40"]
+[ECOUrl "https://www.chess.com/openings/Kings-Pawn-Opening-Kings-Knight-Variation"]
+[UTCDate "2026.10.07"]
+[UTCTime "19:38:42"]
+[WhiteElo "910"]
+[BlackElo "911"]
+[TimeControl "60"]
+[Termination "Game drawn by stalemate"]
+[StartTime "19:38:42"]
+[EndDate "2026.10.07"]
+[EndTime "19:40:51"]
+[Link "https://www.chess.com/game/live/b3e23b29-c286-11f1-9651-fbb1b701000f"]
+
+1. e4 e5 2. Nf3 d5 3. d4 dxe4 4. Nxe5 Qd5 5. Qh5 Nf6 6. Qxf7+ Kd8 7. Qxd5+ Nxd5
+8. Nf7+ Ke7 9. Nxh8 Nb4 10. Na3 Kf6 11. c3 Nd3+ 12. Bxd3 Bxa3 13. bxa3 exd3 14.
+Kd2 Bf5 15. Bb2 Nc6 16. Rhe1 Rxh8 17. Re3 Ne7 18. c4 c6 19. Rae1 Ng6 20. f3 Nf4
+21. g4 Ng2 22. Rxd3 Nxe1 23. Kxe1 Bxd3 24. Kd2 Bg6 25. Ke3 Re8+ 26. Kd2 h5 27.
+h4 hxg4 28. fxg4 Bh7 29. g5+ Kg6 30. Bc1 Kh5 31. Kc3 Kxh4 32. Bf4 Bg6 33. Bd2
+Re4 34. d5 Re2 35. Be1+ Rxe1 36. Kb4 Rc1 37. Kc5 Rc2 38. Kd6 Rxa2 39. c5 Rxa3
+40. dxc6 Rc3 41. c7 Rxc5 42. Kxc5 Bf5 43. c8=Q Bxc8 44. Kd6 Bg4 45. Kc7 Kxg5
+46. Kxb7 Bf3+ 47. Kxa7 Kf6 48. Kb6 g5 49. Kc5 g4 50. Kd4 g3 51. Ke3 g2 52. Kxf3
+g1=Q 53. Ke2 Qa1 54. Kd3 Qa2 55. Ke3 Qa4 56. Ke2 Qd4 57. Kf3 Kf5 58. Kg3 Qg4+
+59. Kf2 Ke4 60. Ke1 Qf3 61. Kd2 Qe3+ 62. Kc2 Kd4 63. Kb2 Qd3 64. Kc1 Kc4 65.
+Kb2 Qc3+ 66. Kb1 Kb3 1/2-1/2
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.10.08"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "Big_dream49"]
+[Result "1-0"]
+[CurrentPosition "6k1/ppp3pp/3p4/3Pr3/8/P1P2R1K/6r1/8 b - - 4 34"]
+[Timezone "UTC"]
+[ECO "B00"]
+[ECOUrl "https://www.chess.com/openings/Nimzowitsch-Defense-Kennedy-Linksspringer-Variation-3...Nce7"]
+[UTCDate "2026.10.08"]
+[UTCTime "20:03:27"]
+[WhiteElo "944"]
+[BlackElo "948"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "20:03:27"]
+[EndDate "2026.10.08"]
+[EndTime "20:05:37"]
+[Link "https://www.chess.com/game/live/5396f5cb-c353-11f1-a696-76c0b701000f"]
+
+1. e4 e5 2. d4 Nc6 3. d5 Nce7 4. Nc3 d6 5. Bg5 f6 6. Be3 f5 7. exf5 Nxf5 8. f4
+Nxe3 9. Qe2 Nf5 10. Nf3 Qe7 11. g4 Nd4 12. Nxd4 exd4 13. Qxe7+ Bxe7 14. O-O-O
+dxc3 15. bxc3 Nf6 16. g5 Ng4 17. Be2 O-O 18. Bxg4 Bxg4 19. Rde1 Bd8 20. Rhg1
+Rxf4 21. h3 Bxh3 22. Rg3 Bf5 23. Kd2 Rf2+ 24. Ke3 Rxc2 25. Rf3 Bg6 26. Kd4 Bxg5
+27. a3 Rd2+ 28. Kc4 Bd3+ 29. Kd4 Be4+ 30. Kxe4 Re8+ 31. Kf5 Rxe1 32. Kxg5 Re5+
+33. Kg4 Rg2+ 34. Kh3 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.10.13"]
+[Round "-"]
+[White "Fito1978"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "3q2k1/B4pp1/7p/8/5r2/4R3/P4PPP/3rR1K1 w - - 2 32"]
+[Timezone "UTC"]
+[ECO "C23"]
+[ECOUrl "https://www.chess.com/openings/Bishops-Opening"]
+[UTCDate "2026.10.13"]
+[UTCTime "18:23:28"]
+[WhiteElo "1016"]
+[BlackElo "1038"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "18:23:28"]
+[EndDate "2026.10.13"]
+[EndTime "18:25:46"]
+[Link "https://www.chess.com/game/live/301ad41a-c733-11f1-a078-02a8b201000f"]
+
+1. e4 e5 2. Bc4 d5 3. c3 dxc4 4. Qa4+ Nc6 5. Qxc4 Bd7 6. Nf3 Be7 7. Qd5 Nf6 8.
+Qb3 O-O 9. d3 Be6 10. Qxb7 Bd7 11. Qa6 Bc5 12. c4 Bd4 13. Qa3 Bc5 14. Qc3 Bd4
+15. Qxd4 exd4 16. e5 Nxe5 17. Nxe5 Re8 18. Bf4 Bf5 19. O-O Bxd3 20. Nxd3 Ne4
+21. Nd2 Nxd2 22. Bxd2 Re2 23. Bb4 c5 24. Bxc5 Rc8 25. Bxa7 Rxc4 26. Nf4 Rxb2
+27. Rfe1 d3 28. Nxd3 Rd2 29. Nf4 Rxf4 30. Re3 h6 31. Rae1 Rd1 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.10.14"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "jawongabriels123"]
+[Result "1-0"]
+[CurrentPosition "4R1k1/pp5p/2r3p1/8/8/1K6/2P3PP/8 b - - 4 36"]
+[Timezone "UTC"]
+[ECO "C22"]
+[ECOUrl "https://www.chess.com/openings/Center-Game-Accepted-Normal-Variation"]
+[UTCDate "2026.10.14"]
+[UTCTime "17:39:45"]
+[WhiteElo "1014"]
+[BlackElo "1010"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "17:39:45"]
+[EndDate "2026.10.14"]
+[EndTime "17:41:50"]
+[Link "https://www.chess.com/game/live/3f150380-c7f6-11f1-b809-a9c32901000f"]
+
+1. e4 e5 2. d4 exd4 3. Qxd4 Nc6 4. Qd1 Nf6 5. Nc3 d6 6. f4 g6 7. e5 dxe5 8.
+fxe5 Qxd1+ 9. Nxd1 Nxe5 10. Bd2 Bg7 11. Bc3 Ned7 12. Bb5 O-O 13. Ne3 c6 14. Bc4
+Ne4 15. O-O-O Bxc3 16. bxc3 Nxc3 17. Rd3 Nxa2+ 18. Bxa2 Nc5 19. Rc3 Na4 20. Ra3
+Nb6 21. Nf3 Be6 22. Bxe6 fxe6 23. Ng5 Nd5 24. Nxd5 exd5 25. Ne6 Rfe8 26. Nc7
+Re3 27. Nxa8 Rxa3 28. Kd2 c5 29. Re1 c4 30. Nc7 Ra5 31. Kc3 Rc5 32. Kd4 Rxc7
+33. Kxd5 Rf7 34. Kxc4 Rc7+ 35. Kb3 Rc6 36. Re8+ 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.10.17"]
+[Round "-"]
+[White "player_slayer7"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "3r2k1/ppp3pp/5n2/8/3q4/4rP1P/PP1N2P1/R2K1B1R w - - 2 18"]
+[Timezone "UTC"]
+[ECO "A40"]
+[ECOUrl "https://www.chess.com/openings/Englund-Gambit-2.dxe5"]
+[UTCDate "2026.10.17"]
+[UTCTime "20:14:10"]
+[WhiteElo "1027"]
+[BlackElo "1022"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won by resignation"]
+[StartTime "20:14:10"]
+[EndDate "2026.10.17"]
+[EndTime "20:15:13"]
+[Link "https://www.chess.com/game/live/508d84d3-ca67-11f1-a674-7fea1201000f"]
+
+1. d4 e5 2. dxe5 d5 3. Nf3 Nc6 4. c3 f6 5. exf6 Nxf6 6. Be3 Bg4 7. Bd2 Bd6 8.
+h3 Bxf3 9. exf3 O-O 10. Qe2 Re8 11. Be3 d4 12. cxd4 Nxd4 13. Qd3 Bf4 14. Qxd4
+Qxd4 15. Nd2 Bxe3 16. fxe3 Rxe3+ 17. Kd1 Rd8 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.16"]
+[Round "-"]
+[White "interseellar"]
+[Black "Uchihamadara_169"]
+[Result "0-1"]
+[CurrentPosition "8/p7/1p5p/5kr1/5P1K/6P1/7P/3R4 w - - 1 47"]
+[Timezone "UTC"]
+[ECO "C21"]
+[ECOUrl "https://www.chess.com/openings/Center-Game"]
+[UTCDate "2026.11.16"]
+[UTCTime "18:05:57"]
+[WhiteElo "996"]
+[BlackElo "1003"]
+[TimeControl "60"]
+[Termination "Uchihamadara_169 won on time"]
+[StartTime "18:05:57"]
+[EndDate "2026.11.16"]
+[EndTime "18:08:18"]
+[Link "https://www.chess.com/game/live/5f656a89-e1e8-11f1-bca1-dd2ac501000f"]
+
+1. e4 e5 2. d4 d5 3. dxe5 dxe4 4. Qxd8+ Kxd8 5. Nc3 Nd7 6. Nxe4 Nxe5 7. Ng5 Be7
+8. Nxf7+ Nxf7 9. Nf3 Nf6 10. Bc4 Bd7 11. Bxf7 Kc8 12. Bg5 b6 13. O-O-O Kb7 14.
+Bxf6 Bxf6 15. Rxd7 Rhf8 16. Bd5+ Ka6 17. Bxa8 Rxa8 18. Rxc7 Rd8 19. a3 Bg5+ 20.
+Kb1 Bf4 21. Rxg7 h6 22. Ka2 Re8 23. Nd4 Re4 24. c3 Be5 25. b4 Bxg7 26. b5+ Ka5
+27. Kb3 Bxd4 28. cxd4 Rxd4 29. a4 Rb4+ 30. Ka3 Rxa4+ 31. Kb3 Rb4+ 32. Kc3 Rxb5
+33. Kd3 Rc5 34. Ke3 Rd5 35. Ra1+ Kb5 36. Rb1+ Kc6 37. Rc1+ Kd6 38. Ke4 Re5+ 39.
+Kd4 Rd5+ 40. Ke3 Re5+ 41. Kf4 Kd5 42. Rd1+ Ke6 43. g3 Rf5+ 44. Kg4 Rg5+ 45. Kh4
+Ke5 46. f4+ Kf5 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.06"]
+[Round "-"]
+[White "Uchihamadara_169"]
+[Black "Bishnu007j"]
+[Result "0-1"]
+[CurrentPosition "6k1/pp3p1p/4p1p1/4P1K1/2rr1q2/8/P7/1B6 w - - 0 31"]
+[Timezone "UTC"]
+[ECO "C00"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-Franco-Sicilian-Defense"]
+[UTCDate "2026.12.06"]
+[UTCTime "09:23:22"]
+[WhiteElo "986"]
+[BlackElo "1019"]
+[TimeControl "60"]
+[Termination "Bishnu007j won by checkmate"]
+[StartTime "09:23:22"]
+[EndDate "2026.12.06"]
+[EndTime "09:25:08"]
+[Link "https://www.chess.com/game/live/ae8c2f21-f156-11f1-8c94-91998401000f"]
+
+1. d4 e6 2. e4 c5 3. dxc5 Bxc5 4. Nc3 Nf6 5. Nf3 d5 6. e5 Ng4 7. Be3 Nxe3 8.
+fxe3 Bxe3 9. Be2 d4 10. Ne4 O-O 11. c3 Nc6 12. cxd4 Nxd4 13. Qd3 Nxf3+ 14. gxf3
+Qa5+ 15. Kf1 Bc5 16. Nxc5 Qxc5 17. Bd1 Bd7 18. Bc2 g6 19. f4 Bb5 20. Qxb5 Qxb5+
+21. Ke1 Qxb2 22. Rc1 Qxc1+ 23. Kf2 Qxh1 24. Bd3 Qxh2+ 25. Ke3 Rad8 26. Be4 Qd2+
+27. Kf3 Rd4 28. Bb1 Rc8 29. Kg4 Rcc4 30. Kg5 Qxf4# 0-1
+

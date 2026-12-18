@@ -1,0 +1,39 @@
+# Ignore all by default...
+*
+
+# ...but track these:
+!.gitignore
+!README.md
+!chess_bot/
+!chess_bot/**
+!LICENSE
+!.github/
+!.github/workflows/
+!.github/workflows/chess_bot_fetch.yml
+
+# chess_bot: keep heavy/generated data & runtime artifacts out of git
+chess_bot/data/
+chess_bot/models/work/
+chess_bot/models/base/
+chess_bot/runs/
+chess_bot/.cache_test/
+chess_bot/**/*.pyc
+chess_bot/**/__pycache__/
+chess_bot/.pytest_cache/
+chess_bot/venv/
+chess_bot/.venv/
+chess_bot/*.pb.gz
+chess_bot/*.gz
+chess_bot/*.pth
+chess_bot/*.pt
+
+# previous project artifacts stay ignored
+v*.pt
+v*.pth
+*.pb.gz
+!chess_bot/models/finetuned/*.pb.gz
+output/
+lb.json
+__pycache__/
+*.pyc
+.DS_Store

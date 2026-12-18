@@ -1,0 +1,71 @@
+{
+  "player": "Uchihamadara_169",
+  "holdout_games": 60,
+  "move_prediction": {
+    "base_maia1100": {
+      "positions": 1726,
+      "top1_accuracy": 0.4548,
+      "top3_accuracy": 0.7225,
+      "top5_accuracy": 0.825,
+      "mean_prob_of_played_move": 0.348,
+      "nll": 1.9218,
+      "per_phase_top1": {
+        "opening": 0.42,
+        "middlegame": 0.4311,
+        "endgame": 0.4826
+      }
+    },
+    "ft_step1000": {
+      "positions": 1726,
+      "top1_accuracy": 0.4687,
+      "top3_accuracy": 0.7636,
+      "top5_accuracy": 0.8615,
+      "mean_prob_of_played_move": 0.3618,
+      "nll": 1.6329,
+      "per_phase_top1": {
+        "opening": 0.5467,
+        "middlegame": 0.4505,
+        "endgame": 0.4535
+      }
+    },
+    "ft_final": {
+      "positions": 1726,
+      "top1_accuracy": 0.4693,
+      "top3_accuracy": 0.7399,
+      "top5_accuracy": 0.8314,
+      "mean_prob_of_played_move": 0.3597,
+      "nll": 1.7693,
+      "per_phase_top1": {
+        "opening": 0.61,
+        "middlegame": 0.4523,
+        "endgame": 0.4314
+      }
+    }
+  },
+  "net_agreement": {
+    "same_top1_between_nets": 730
+  },
+  "matches": {
+    "base_maia1100_vs_ft_step1000": {
+      "games": 24,
+      "score_first": 0.979,
+      "elo_diff_first": 668.8,
+      "note": "policy sampling T=0.75",
+      "temperature": 0.75
+    },
+    "base_maia1100_vs_ft_final": {
+      "games": 24,
+      "score_first": 0.896,
+      "elo_diff_first": 373.8,
+      "note": "policy sampling T=0.75",
+      "temperature": 0.75
+    },
+    "ft_step1000_vs_ft_final": {
+      "games": 24,
+      "score_first": 0.542,
+      "elo_diff_first": 29.0,
+      "note": "policy sampling T=0.75",
+      "temperature": 0.75
+    }
+  }
+}
