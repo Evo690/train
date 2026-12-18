@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Personalize Maia-2/4All from one player's public PGNs.
+"""Fine-tune Maia-2/4All on one player's public PGNs.
 
-This follows Maia4All's light-touch adaptation: freeze the pretrained Maia
-backbone and update one 128-dimensional player embedding. It is substantially
-lighter and less prone to overfitting than retraining the full network.
+The default ``full_policy`` scope fine-tunes the move-policy CNN, transformer,
+output projection, and 128-dimensional player embedding with discriminative
+learning rates. Lighter ``policy_head`` and ``embedding`` scopes are available.
+Validation selects settings before untouched holdout scoring; the final model
+is then refit on all games.
 """
 from __future__ import annotations
 

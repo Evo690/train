@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UCI adapter for a Maia4All personalized embedding."""
+"""UCI adapter for a Maia4All personalized model artifact."""
 from __future__ import annotations
 
 import argparse
