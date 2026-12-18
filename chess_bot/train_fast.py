@@ -3,7 +3,7 @@
 
 The learned model remains the same sparse feature-softmax policy used by
 bot.py. This trainer precomputes legal-move features once, batches positions,
-and benchmarks CPU vs CUDA before choosing a device when --device=auto.
+and benchmarks CPU, CUDA and available PyTorch/XLA devices before choosing when --device=auto.
 """
 from __future__ import annotations
 
@@ -114,7 +114,7 @@ def _xla_device():
     try:
         import torch_xla.core.xla_model as xm
         return xm.xla_device()
-    except (ImportError, RuntimeError, OSError):
+    except Exception:
         return None
 
 
@@ -188,7 +188,7 @@ def choose_device(requested, sample_batch, vocab_size, rate, torch):
     for candidate in candidates:
         try:
             seconds = benchmark_device(candidate, sample_batch, vocab_size, rate, torch)
-        except (RuntimeError, ImportError) as exc:
+        except Exception as exc:
             if requested != "auto":
                 raise
             print(f"Skipping {candidate} benchmark: {exc}")
