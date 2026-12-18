@@ -1,0 +1,458 @@
+#!/usr/bin/env python3
+"""Personalize Maia-2/4All from one player's public PGNs.
+
+This follows Maia4All's light-touch adaptation: freeze the pretrained Maia
+backbone and update one 128-dimensional player embedding. It is substantially
+lighter and less prone to overfitting than retraining the full network.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import sys
+import time
+from pathlib import Path
+
+try:
+    from .train import positions, read_games
+except ImportError:  # direct execution from the repository root
+    from train import positions, read_games
+
+
+PREFIXES = (800, 2_000, 8_000, 20_000, 100_000)
+
+
+def _maia_imports():
+    try:
+        import torch
+        import torch.nn.functional as F
+        import chess
+        from maia4all.adapt import make_policy
+        from maia4all.chess_utils import board_to_tensor, get_all_possible_moves, legal_move_mask
+        from maia4all.dataset import Dataset, PackedDataset, build_cache, to_torch
+    except ImportError as exc:
+        raise SystemExit(
+            "Install the pinned Maia4All package and dependencies first. "
+            "See chess_imitation/Colab_Train.ipynb."
+        ) from exc
+    return (torch, F, chess, make_policy, board_to_tensor, get_all_possible_moves,
+            legal_move_mask, Dataset, PackedDataset, build_cache, to_torch)
+
+
+def chronological_split(games, validation_games: int, holdout_games: int):
+    """Keep newest complete games for validation and untouched final evaluation."""
+    if validation_games < 1 or holdout_games < 1:
+        raise ValueError("validation_games and holdout_games must be positive")
+    if len(games) <= validation_games + holdout_games:
+        raise ValueError("need at least one training game plus validation and holdout games")
+    cutoff = len(games) - holdout_games
+    candidate_train = games[:cutoff]
+    validation_count = min(validation_games, max(1, len(candidate_train) - 1))
+    return candidate_train[:-validation_count], candidate_train[-validation_count:], games[cutoff:]
+
+
+def _target_rating(games, username: str) -> int:
+    ratings = []
+    for _, game, color in games:
+        key = "WhiteElo" if color else "BlackElo"
+        try:
+            value = int(game.headers.get(key, ""))
+            if 400 <= value <= 3500:
+                ratings.append(value)
+        except ValueError:
+            pass
+    return int(statistics.median(ratings)) if ratings else 1500
+
+
+def _write_dataset(root: Path, username: str, rating: int, split_examples: dict[str, list]):
+    """Write the small single-player Parquet manifest expected by Maia4All."""
+    try:
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+    except ImportError as exc:
+        raise SystemExit("Install pyarrow before writing Maia's position dataset") from exc
+    root.mkdir(parents=True, exist_ok=True)
+    splits = {}
+    for split, examples in split_examples.items():
+        filename = f"{split}.parquet"
+        table = pa.table({
+            "player_id": [username] * len(examples),
+            "player_elo": [rating] * len(examples),
+            "position_index": list(range(len(examples))),
+            "fen": [fen for fen, _ in examples],
+            "move": [move for _, move in examples],
+        })
+        pq.write_table(table, root / filename, compression="zstd")
+        splits[split] = {"files": [{"player_id": username, "file": filename}]}
+    manifest = {"players": [username], "player_elos": {username: rating}, "splits": splits}
+    (root / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+
+def _sync(device, torch, xm=None):
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+    elif device.type == "xla" and xm is not None:
+        xm.mark_step()
+        if hasattr(xm, "wait_device_ops"):
+            xm.wait_device_ops()
+
+
+def _optimizer_step(optimizer, device, xm=None):
+    if device.type == "xla" and xm is not None:
+        xm.optimizer_step(optimizer)
+    else:
+        optimizer.step()
+
+
+def _device_candidates(torch, requested: str):
+    if requested == "cpu":
+        return [("cpu", torch.device("cpu"), None)]
+    if requested == "cuda":
+        if not torch.cuda.is_available():
+            raise ValueError("CUDA requested but no CUDA device is available")
+        return [("cuda:0", torch.device("cuda:0"), None)]
+    if requested == "xla":
+        try:
+            import torch_xla.core.xla_model as xm
+            return [("xla", xm.xla_device(), xm)]
+        except Exception as exc:
+            raise ValueError(f"XLA requested but PyTorch/XLA is unavailable: {exc}") from exc
+    if requested != "auto":
+        raise ValueError(f"Unknown device: {requested}")
+    devices = [("cpu", torch.device("cpu"), None)]
+    if torch.cuda.is_available():
+        devices.append(("cuda:0", torch.device("cuda:0"), None))
+    try:
+        import torch_xla.core.xla_model as xm
+        devices.append(("xla", xm.xla_device(), xm))
+    except Exception:
+        pass
+    return devices
+
+
+def _make_policy(dataset, checkpoints: Path, device, make_policy, prefix: int):
+    return make_policy(
+        "Maia4All-Strength",
+        prefix,
+        dataset=dataset,
+        base_checkpoint=checkpoints / "maia2.pt",
+        enrichment_checkpoint=checkpoints / "enrichment.pt",
+        prototype_initialization=None,
+        device=device,
+    )
+
+
+def _adaptation_step(policy, optimizer, batch, device, xm, F):
+    optimizer.zero_grad(set_to_none=True)
+    logits = policy(batch["boards"], batch["player_indices"])
+    loss = F.cross_entropy(logits, batch["labels"])
+    loss.backward()
+    _optimizer_step(optimizer, device, xm)
+    return loss
+
+
+def _benchmark_device(name, device, xm, dataset, checkpoints, prefix, make_policy,
+                      cache, to_torch, torch, F):
+    """Measure Maia adaptation steps after warm-up; XLA compile is excluded."""
+    policy = _make_policy(dataset, checkpoints, device, make_policy, prefix)
+    policy.train()
+    batch_rows = cache.sample([dataset.players[0]], prefix=prefix, rows_per_player=64,
+                              seed=91, update=0)
+    batch = to_torch(batch_rows, device)
+    optimizer = torch.optim.Adam([policy.player_embedding.weight], lr=0.003)
+
+    try:
+        for _ in range(2):
+            _adaptation_step(policy, optimizer, batch, device, xm, F)
+        _sync(device, torch, xm)
+        samples = []
+        for _ in range(4):
+            _sync(device, torch, xm)
+            start = time.perf_counter()
+            loss = _adaptation_step(policy, optimizer, batch, device, xm, F)
+            _sync(device, torch, xm)
+            float(loss.detach().cpu())
+            samples.append(time.perf_counter() - start)
+        return statistics.median(samples)
+    finally:
+        del policy, batch, optimizer
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+
+
+def select_device(requested, dataset, checkpoints, prefix, make_policy, cache,
+                  to_torch, torch, F):
+    candidates = _device_candidates(torch, requested)
+    if len(candidates) == 1:
+        return candidates[0]
+    results = []
+    for name, device, xm in candidates:
+        try:
+            seconds = _benchmark_device(name, device, xm, dataset, checkpoints,
+                                        prefix, make_policy, cache, to_torch, torch, F)
+            print(f"Maia adaptation benchmark {name}: {seconds * 1000:.1f} ms / 64 positions")
+            results.append((seconds, name, device, xm))
+        except Exception as exc:
+            print(f"Skipping {name} Maia benchmark: {exc}")
+    if not results:
+        raise RuntimeError("No available device could run Maia adaptation")
+    _, name, device, xm = min(results, key=lambda result: result[0])
+    print(f"Selected fastest Maia device: {name}")
+    return name, device, xm
+
+
+def _metric(policy, examples, move_to_index, device, torch, F, chess,
+            board_to_tensor, legal_move_mask, batch_size=128):
+    if not examples:
+        return {"positions": 0, "top1_accuracy": None, "top3_accuracy": None,
+                "mrr": None, "mean_log_loss": None}
+    policy.eval()
+    total_top1 = total_top3 = total_mrr = total_loss = 0.0
+    player_index = torch.zeros(1, dtype=torch.long, device=device)
+    with torch.inference_mode():
+        for start in range(0, len(examples), batch_size):
+            rows = examples[start:start + batch_size]
+            boards, targets, masks = [], [], []
+            for fen, uci in rows:
+                board = chess.Board(fen)
+                boards.append(board_to_tensor(board))
+                targets.append(move_to_index[uci])
+                masks.append(legal_move_mask(board, move_to_index))
+            board_tensor = torch.stack(boards).to(device)
+            target_tensor = torch.tensor(targets, dtype=torch.long, device=device)
+            mask_tensor = torch.stack(masks).to(device).bool()
+            indices = player_index.expand(len(rows))
+            logits = policy(board_tensor, indices).masked_fill(~mask_tensor, -torch.inf)
+            log_probs = F.log_softmax(logits, dim=-1)
+            ranking = logits.argsort(dim=-1, descending=True)
+            actual_rank = (ranking == target_tensor[:, None]).nonzero()[:, 1] + 1
+            total_top1 += int((actual_rank == 1).sum().item())
+            total_top3 += int((actual_rank <= 3).sum().item())
+            total_mrr += float((1.0 / actual_rank.float()).sum().item())
+            total_loss += float((-log_probs.gather(1, target_tensor[:, None]).sum()).item())
+    count = len(examples)
+    policy.train()
+    return {"positions": count,
+            "top1_accuracy": round(total_top1 / count, 4),
+            "top3_accuracy": round(total_top3 / count, 4),
+            "mrr": round(total_mrr / count, 4),
+            "mean_log_loss": round(total_loss / count, 4)}
+
+
+def _train_trial(policy, cache, player, train_count, validation_examples,
+                 move_to_index, device, xm, args, trial_index, lr, anchor,
+                 prefix, torch, F, to_torch, chess, board_to_tensor, legal_move_mask):
+    policy.train()
+    initial = policy.player_embedding.weight.detach().clone()
+    optimizer = torch.optim.Adam([policy.player_embedding.weight], lr=lr, weight_decay=0.0)
+    rows_per_step = min(args.batch_size, max(1, min(prefix, train_count)))
+    best_weights = initial.clone()
+    best_metrics = _metric(policy, validation_examples, move_to_index, device, torch, F,
+                           chess, board_to_tensor, legal_move_mask, args.eval_batch_size)
+    best_rank = (best_metrics["mean_log_loss"], -best_metrics["top1_accuracy"])
+    stale = 0
+    validation_every = max(1, args.validate_every)
+    for update in range(args.max_updates):
+        rows = cache.sample([player], prefix=prefix, rows_per_player=rows_per_step,
+                            seed=args.seed + trial_index * 101, update=update)
+        batch = to_torch(rows, device)
+        optimizer.zero_grad(set_to_none=True)
+        logits = policy(batch["boards"], batch["player_indices"])
+        loss = F.cross_entropy(logits, batch["labels"])
+        if anchor:
+            loss = loss + anchor * (policy.player_embedding.weight - initial).square().sum()
+        loss.backward()
+        _optimizer_step(optimizer, device, xm)
+        if (update + 1) % validation_every == 0 or update + 1 == args.max_updates:
+            _sync(device, torch, xm)
+            metrics = _metric(policy, validation_examples, move_to_index, device,
+                              torch, F, chess, board_to_tensor, legal_move_mask,
+                              args.eval_batch_size)
+            rank = (metrics["mean_log_loss"], -metrics["top1_accuracy"])
+            print(f"  Maia trial {trial_index}/4 update {update + 1}/{args.max_updates}: "
+                  f"validation top1={metrics['top1_accuracy']:.1%}, "
+                  f"logloss={metrics['mean_log_loss']:.4f}")
+            if rank < best_rank:
+                best_rank, best_metrics = rank, metrics
+                best_weights = policy.player_embedding.weight.detach().clone()
+                stale = 0
+            else:
+                stale += 1
+            if stale >= args.patience_checks:
+                print("  Early stop: validation stopped improving.")
+                break
+    with torch.no_grad():
+        policy.player_embedding.weight.copy_(best_weights)
+    return best_weights.detach().clone(), best_metrics
+
+
+def run(args):
+    (torch, F, chess, make_policy, board_to_tensor, get_all_possible_moves,
+     legal_move_mask, Dataset, PackedDataset, build_cache, to_torch) = _maia_imports()
+
+    games = read_games(args.pgn, args.username)
+    if len(games) <= args.holdout_games + args.validation_games:
+        raise ValueError(
+            f"Found {len(games)} valid games; need more than holdout ({args.holdout_games}) "
+            f"plus validation ({args.validation_games})."
+        )
+    train_games, validation_games, heldout_games = chronological_split(
+        games, args.validation_games, args.holdout_games
+    )
+    train_examples = positions(train_games)
+    validation_examples = positions(validation_games)
+    heldout_examples = positions(heldout_games)
+    if len(train_examples) < 50 or not validation_examples or not heldout_examples:
+        raise ValueError("Not enough target-player decisions for train/validation/holdout splits")
+    rating = _target_rating(train_games, args.username)
+    print(f"Chronological Maia split: {len(train_games)} train / {len(validation_games)} validation / "
+          f"{len(heldout_games)} held out games; player rating hint {rating}.")
+    print(f"Target-player decisions: {len(train_examples):,} train, "
+          f"{len(validation_examples):,} validation, {len(heldout_examples):,} held out.")
+
+    work_dir = args.work_dir
+    dataset_root = work_dir / "personal_dataset"
+    cache_root = work_dir / "personal_cache"
+    _write_dataset(dataset_root, args.username, rating, {
+        "train": train_examples, "validation": validation_examples, "test": heldout_examples
+    })
+    build_cache(dataset_root, cache_root, splits=("train",), workers=1)
+    dataset = Dataset(dataset_root)
+    cache = PackedDataset(cache_root)
+    prefix = next((value for value in PREFIXES if value >= min(len(train_examples), PREFIXES[-1])), PREFIXES[-1])
+    if len(train_examples) > PREFIXES[-1]:
+        prefix = PREFIXES[-1]
+    device_name, device, xm = select_device(
+        args.device, dataset, args.checkpoint_dir, prefix, make_policy, cache,
+        to_torch, torch, F
+    )
+    batch_size = args.batch_size
+    if batch_size < 1:
+        batch_size = 512 if device.type == "cuda" else 256 if device.type == "xla" else 128
+    args.batch_size = batch_size
+    move_list = get_all_possible_moves()
+    move_to_index = {move: index for index, move in enumerate(move_list)}
+    policy = _make_policy(dataset, args.checkpoint_dir, device, make_policy, prefix)
+    initial_weights = policy.player_embedding.weight.detach().clone()
+    baseline_validation = _metric(policy, validation_examples, move_to_index, device,
+                                  torch, F, chess, board_to_tensor, legal_move_mask,
+                                  args.eval_batch_size)
+    best_trial = None
+    trials = []
+    started = time.perf_counter()
+    for trial_number, (lr, anchor) in enumerate(
+        ((0.003, 0.0), (0.003, 0.01), (0.01, 0.0), (0.01, 0.01)), start=1
+    ):
+        with torch.no_grad():
+            policy.player_embedding.weight.copy_(initial_weights)
+        tuned_weights, validation_metrics = _train_trial(
+            policy, cache, args.username, len(train_examples), validation_examples,
+            move_to_index, device, xm, args, trial_number, lr, anchor, prefix,
+            torch, F, to_torch, chess, board_to_tensor, legal_move_mask
+        )
+        trial = {"learning_rate": lr, "anchor_weight": anchor,
+                 "validation": validation_metrics}
+        trials.append(trial)
+        rank = (validation_metrics["mean_log_loss"], -validation_metrics["top1_accuracy"])
+        if best_trial is None or rank < best_trial[0]:
+            best_trial = (rank, tuned_weights, trial)
+    elapsed = time.perf_counter() - started
+    best_weights, chosen = best_trial[1], best_trial[2]
+    with torch.no_grad():
+        policy.player_embedding.weight.copy_(best_weights)
+    # Final holdout is scored only after validation has selected the settings.
+    heldout_baseline = _metric(
+        _make_policy(dataset, args.checkpoint_dir, device, make_policy, prefix),
+        heldout_examples, move_to_index, device, torch, F, chess,
+        board_to_tensor, legal_move_mask, args.eval_batch_size
+    )
+    heldout_adapted = _metric(policy, heldout_examples, move_to_index, device,
+                              torch, F, chess, board_to_tensor, legal_move_mask,
+                              args.eval_batch_size)
+    validation_adapted = chosen["validation"]
+    report = {
+        "model": "Maia4All-Strength personalized Maia2 embedding",
+        "username": args.username,
+        "rating_hint": rating,
+        "device": device_name,
+        "training_games": len(train_games),
+        "validation_games": len(validation_games),
+        "heldout_games": len(heldout_games),
+        "training_positions": len(train_examples),
+        "validation_positions": len(validation_examples),
+        "heldout_positions": len(heldout_examples),
+        "validation_baseline": baseline_validation,
+        "validation_personalized": validation_adapted,
+        "heldout_baseline": heldout_baseline,
+        "heldout_personalized": heldout_adapted,
+        "selected_hyperparameters": {"learning_rate": chosen["learning_rate"],
+                                     "anchor_weight": chosen["anchor_weight"]},
+        "validation_trials": trials,
+        "max_updates_per_trial": args.max_updates,
+        "batch_size": args.batch_size,
+        "elapsed_seconds": round(elapsed, 2),
+        "holdout_policy": "newest whole games; not used for tuning or early stopping",
+        "notes": "Only the 128-d player embedding is personalized; the pretrained Maia backbone is frozen.",
+    }
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    model_out = args.output_dir / "maia_personal.pt"
+    report_out = args.output_dir / "evaluation.json"
+    torch.save({
+        "format": "maia4all-personal-embedding-v1",
+        "method": "Maia4All-Strength",
+        "username": args.username,
+        "rating_hint": rating,
+        "player_embedding": best_weights.detach().cpu(),
+        "base_checkpoint": "maia2.pt",
+        "enrichment_checkpoint": "enrichment.pt",
+        "selected_hyperparameters": report["selected_hyperparameters"],
+    }, model_out)
+    report_out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(f"Validation Maia top-1: baseline {baseline_validation['top1_accuracy']:.1%}; "
+          f"personalized {validation_adapted['top1_accuracy']:.1%}")
+    print(f"Held-out Maia top-1: baseline {heldout_baseline['top1_accuracy']:.1%}; "
+          f"personalized {heldout_adapted['top1_accuracy']:.1%}")
+    print(f"Saved {model_out} and {report_out}; elapsed {elapsed / 60:.1f} min.")
+    print("Use the held-out comparison as the unbiased final check; it is not a strength/Elo estimate.")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pgn", type=Path, required=True)
+    parser.add_argument("--username", default="Uchihamadara_169")
+    parser.add_argument("--checkpoint-dir", type=Path, required=True,
+                        help="Directory containing official Maia4All maia2.pt and enrichment.pt")
+    parser.add_argument("--work-dir", type=Path, default=Path("chess_imitation/maia_work"))
+    parser.add_argument("--output-dir", type=Path, default=Path("chess_imitation/maia_output"))
+    parser.add_argument("--holdout-games", type=int, default=10)
+    parser.add_argument("--validation-games", type=int, default=3)
+    parser.add_argument("--device", choices=("auto", "cpu", "cuda", "xla"), default="auto")
+    parser.add_argument("--batch-size", type=int, default=0,
+                        help="0 picks a conservative device-specific batch size")
+    parser.add_argument("--eval-batch-size", type=int, default=128)
+    parser.add_argument("--max-updates", type=int, default=100)
+    parser.add_argument("--validate-every", type=int, default=5)
+    parser.add_argument("--patience-checks", type=int, default=4)
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+    if args.holdout_games < 1 or args.validation_games < 1:
+        parser.error("holdout-games and validation-games must both be at least one")
+    if args.max_updates < 1 or args.validate_every < 1 or args.patience_checks < 1:
+        parser.error("max-updates, validate-every, and patience-checks must be positive")
+    if args.batch_size < 0 or args.eval_batch_size < 1:
+        parser.error("batch-size must be nonnegative and eval-batch-size positive")
+    if not args.pgn.is_file():
+        parser.error(f"PGN file not found: {args.pgn}")
+    if not (args.checkpoint_dir / "maia2.pt").is_file() or not (args.checkpoint_dir / "enrichment.pt").is_file():
+        parser.error("checkpoint-dir must contain maia2.pt and enrichment.pt from Maia4All")
+    try:
+        run(args)
+    except (ValueError, OSError, RuntimeError) as exc:
+        print(f"Maia personalization failed: {exc}", file=sys.stderr)
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,8 +1,10 @@
 # Independent player-style chess pipeline
 
-This folder is a second, standalone implementation; it does not import or use the existing `chess_bot/` code. It downloads one player's public Chess.com games, trains a compact move-preference ranker, evaluates on the newest held-out games, and supplies a Stockfish-backed UCI wrapper plus the browser play policy.
+This folder contains the independent player-style pipeline. Its lightweight linear ranker remains available as a browser-friendly baseline; the recommended Colab path now personalizes the open-source Maia2 model using Maia4All's per-player embedding adaptation. It downloads public Chess.com games, selects settings on validation games, and reports a separate newest-game holdout. The original Stockfish-backed UCI wrapper is still a separate option.
 
-## What training does
+## Lightweight browser baseline
+
+The following describes `train.py`, retained as a browser-friendly fallback; it is not the Maia personalization route.
 
 - Parses standard-chess PGNs, keeps only games containing the requested account, and removes exact duplicate games.
 - Sorts the games chronologically and reserves the newest `N` whole games (10 by default) for final evaluation. Up to the three games immediately before the final holdout are used for validation/early stopping; neither validation nor final-holdout moves update the weights.
@@ -13,27 +15,41 @@ This folder is a second, standalone implementation; it does not import or use th
 
 Move-prediction metrics are **not Elo or match-strength estimates**. The learned policy has no search/lookahead and is intended to adjust a base engine's choices, not replace one.
 
-## Start training in Colab
-
-For a quick run after opening this repository's `chess_imitation/Colab_Train.ipynb`, the core Colab cell is:
-
-```python
-!python chess_imitation/fetch_games.py Uchihamadara_169
-!python chess_imitation/train.py --pgn data/uchihamadara_169.pgn --username Uchihamadara_169 --holdout-games 10 --validation-games 3 --device auto --max-pairs 100000
-from google.colab import files
-files.download('chess_imitation/model.json')
-files.download('chess_imitation/evaluation.json')
-```
+## Personalize Maia in Colab
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Evo690/train/blob/arena/04d0e538-train/chess_imitation/Colab_Train.ipynb)
 
-1. Open the notebook and run its cells top-to-bottom. Set a GPU runtime if available; set a TPU runtime only if PyTorch/XLA is installed. Auto mode benchmarks available devices and can still choose CPU.
-2. The notebook downloads public games, uses a whole-game chronological holdout, trains, evaluates, and downloads a ZIP containing `model.json` and `evaluation.json`.
-3. The PGNs stay in the temporary Colab VM. If repo cloning is blocked because this repo is private, download the current branch ZIP from GitHub while signed in and upload it when prompted by the notebook.
+Open `Colab_Train.ipynb` and run the cells top-to-bottom. It fetches the account's public PGNs, obtains the official Maia4All Maia2/enrichment checkpoints, and tunes a small player-specific embedding while freezing Maia's large pretrained backbone. It compares four learning-rate/anchor configurations on validation games, then reports baseline-vs-personalized Maia metrics on newest held-out games.
 
-Colab typically already has PyTorch. For a local accelerator install use `pip install -r chess_imitation/requirements-accelerator.txt`; CPU-only training needs `pip install -r chess_imitation/requirements.txt`.
+Auto device selection benchmarks available CPU, CUDA GPU, and PyTorch/XLA TPU adaptation steps and chooses the fastest measured option. CPU/CUDA adaptation is implemented; PyTorch/XLA TPU adaptation is experimental and only attempted when XLA is already present. The notebook downloads a ZIP containing `maia_personal.pt`, `evaluation.json`, and the Maia4All `enrichment.pt` needed for local inference. The personalized file is an adapter, not a complete standalone neural network; the Maia4All code package is still required. The notebook pins Maia4All source commit `c20dd04125068394ca03f44b4132ddbe7837a5e3`. The PGN stays in the Colab VM.
 
-## Run manually
+If public cloning is unavailable because the repository has not yet been made public, upload a ZIP of this branch when prompted. The model checkpoints are fetched from Maia4All's public Hugging Face dataset. See [Maia4All](https://github.com/CSSLab/maia4all) and its [license](https://github.com/CSSLab/maia4all/blob/main/LICENSE).
+
+The previous lightweight baseline can still be run separately with `python chess_imitation/train.py --help`; its browser policy is not the Maia model.
+
+## Play the personalized Maia model
+
+Extract the Colab ZIP. In an environment with PyTorch installed, install Maia4All at the same commit used by the notebook and its small dependencies:
+
+```bash
+git clone https://github.com/CSSLab/maia4all.git
+git -C maia4all checkout c20dd04125068394ca03f44b4132ddbe7837a5e3
+python -m pip install -e maia4all --no-deps
+python -m pip install python-chess einops pyarrow
+```
+
+Then expose the UCI wrapper to a chess GUI:
+
+```bash
+python chess_imitation/maia_uci.py \
+  --model maia_personal.pt \
+  --checkpoint-dir checkpoints \
+  --device auto
+```
+
+The archive contains `checkpoints/enrichment.pt`; Maia4All and PyTorch must be installed in the environment. This is Maia's human-move policy without search, so it imitates rather than maximizes playing strength. The static browser policy remains the separate lightweight baseline.
+
+## Run the lightweight baseline manually
 
 ```bash
 python -m pip install -r chess_imitation/requirements.txt

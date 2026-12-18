@@ -4,6 +4,10 @@
 /chess_imitation/model.json
 /chess_imitation/evaluation.json
 /chess_imitation/player-style-results.zip
+/chess_imitation/maia_work/
+/chess_imitation/maia_output/
+/chess_imitation/checkpoints/
+/chess_imitation/maia_personal_results.zip
 /chess_imitation/__pycache__/
 /chess_imitation/tests/__pycache__/
 /chess_bot/__pycache__/
