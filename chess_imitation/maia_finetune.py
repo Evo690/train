@@ -218,6 +218,38 @@ def _copy_parameters(policy, saved, torch):
             named[name].copy_(value.to(named[name].device))
 
 
+def _trial_configs():
+    """Return a broader, validation-only grid with conservative pretrained LRs."""
+    configs = [
+        {"scope": scope, "learning_rate": learning_rate,
+         "head_learning_rate": head_lr, "trunk_learning_rate": trunk_lr,
+         "anchor_weight": anchor}
+        for scope, rates in (
+            ("embedding", [(0.003, 0.0, 0.0), (0.01, 0.0, 0.0)]),
+            ("policy_head", [(0.003, 1e-5, 0.0), (0.003, 3e-5, 0.0),
+                             (0.01, 1e-5, 0.0), (0.01, 3e-5, 0.0)]),
+        )
+        for learning_rate, head_lr, trunk_lr in rates
+        for anchor in (0.0, 0.01)
+    ]
+    # Sweep embedding adaptation rate and anchoring for full-network updates.
+    configs.extend(
+        {"scope": "full_policy", "learning_rate": learning_rate,
+         "head_learning_rate": 1e-5, "trunk_learning_rate": 1e-6,
+         "anchor_weight": anchor}
+        for learning_rate in (1e-3, 3e-3, 1e-2)
+        for anchor in (0.0, 0.001, 0.01, 0.05)
+    )
+    # Add a small second sweep over pretrained head/trunk learning rates.
+    configs.extend(
+        {"scope": "full_policy", "learning_rate": 3e-3,
+         "head_learning_rate": head_lr, "trunk_learning_rate": trunk_lr,
+         "anchor_weight": 0.01}
+        for head_lr, trunk_lr in ((3e-6, 3e-7), (3e-5, 3e-6), (1e-4, 1e-5))
+    )
+    return configs
+
+
 def _adaptation_step(policy, optimizer, batch, device, xm, F):
     optimizer.zero_grad(set_to_none=True)
     logits = policy(batch["boards"], batch["player_indices"])
@@ -473,29 +505,17 @@ def run(args):
     baseline_validation = _metric(base_policy, validation_examples, move_to_index, device,
                                   torch, F, chess, board_to_tensor, legal_move_mask,
                                   args.eval_batch_size)
-    # Candidate scopes range from an embedding adapter to updating the complete
-    # move-policy network. Full-network rates are deliberately much smaller.
-    configs = [
-        {"scope": "embedding", "learning_rate": 0.003,
-         "head_learning_rate": 0.0, "trunk_learning_rate": 0.0, "anchor_weight": 0.0},
-        {"scope": "embedding", "learning_rate": 0.003,
-         "head_learning_rate": 0.0, "trunk_learning_rate": 0.0, "anchor_weight": 0.01},
-        {"scope": "policy_head", "learning_rate": 0.003,
-         "head_learning_rate": 1e-5, "trunk_learning_rate": 0.0, "anchor_weight": 0.0},
-        {"scope": "policy_head", "learning_rate": 0.003,
-         "head_learning_rate": 3e-5, "trunk_learning_rate": 0.0, "anchor_weight": 0.01},
-        {"scope": "full_policy", "learning_rate": 3e-4,
-         "head_learning_rate": 1e-5, "trunk_learning_rate": 1e-6, "anchor_weight": 0.01},
-        {"scope": "full_policy", "learning_rate": 3e-4,
-         "head_learning_rate": 1e-5, "trunk_learning_rate": 3e-6, "anchor_weight": 0.01},
-        {"scope": "full_policy", "learning_rate": 1e-4,
-         "head_learning_rate": 3e-6, "trunk_learning_rate": 1e-6, "anchor_weight": 0.0},
-    ]
+    # The default full-policy grid has 15 candidates: three embedding LRs,
+    # four anchor strengths, plus three backbone head/trunk LR variants.
+    configs = _trial_configs()
     if args.scope != "auto":
         configs = [config for config in configs if config["scope"] == args.scope]
     if not configs:
         raise ValueError(f"No trial configurations for scope {args.scope}")
     args.trial_count = len(configs)
+    print(f"Hyperparameter search: {len(configs)} {args.scope} trials; "
+          f"max {args.max_updates} updates/trial, validation every {args.validate_every} updates, "
+          f"early-stop patience {args.patience_checks} checks.", flush=True)
     best_trial = None
     trials = []
     started = time.perf_counter()
@@ -590,6 +610,13 @@ def run(args):
                                      "anchor_weight": chosen["anchor_weight"],
                                      "selected_updates": chosen["selected_updates"]},
         "validation_trials": trials,
+        "hyperparameter_search": {
+            "candidate_count": len(configs),
+            "embedding_learning_rates": sorted({c["learning_rate"] for c in configs}),
+            "policy_head_learning_rates": sorted({c["head_learning_rate"] for c in configs}),
+            "trunk_learning_rates": sorted({c["trunk_learning_rate"] for c in configs}),
+            "anchor_weights": sorted({c["anchor_weight"] for c in configs}),
+        },
         "max_updates_per_trial": args.max_updates,
         "batch_size": args.batch_size,
         "elapsed_seconds": round(elapsed, 2),
@@ -668,9 +695,9 @@ def main():
     parser.add_argument("--batch-size", type=int, default=0,
                         help="0 picks a conservative device-specific batch size")
     parser.add_argument("--eval-batch-size", type=int, default=128)
-    parser.add_argument("--max-updates", type=int, default=100)
-    parser.add_argument("--validate-every", type=int, default=5)
-    parser.add_argument("--patience-checks", type=int, default=4)
+    parser.add_argument("--max-updates", type=int, default=600)
+    parser.add_argument("--validate-every", type=int, default=10)
+    parser.add_argument("--patience-checks", type=int, default=10)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     if args.holdout_games < 1 or args.validation_games < 1:

@@ -4,10 +4,29 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from chess_imitation.maia_finetune import _write_dataset, chronological_split
+from chess_imitation.maia_finetune import (
+    _trial_configs,
+    _write_dataset,
+    chronological_split,
+)
 
 
 class MaiaPersonalizationSplitTests(unittest.TestCase):
+    def test_full_policy_search_covers_broader_rates_and_anchor_strengths(self):
+        full_policy = [config for config in _trial_configs()
+                       if config["scope"] == "full_policy"]
+        self.assertEqual(len(full_policy), 15)
+        self.assertEqual(
+            {config["learning_rate"] for config in full_policy},
+            {0.001, 0.003, 0.01},
+        )
+        self.assertEqual(
+            {config["anchor_weight"] for config in full_policy},
+            {0.0, 0.001, 0.01, 0.05},
+        )
+        self.assertGreater(len({config["head_learning_rate"] for config in full_policy}), 1)
+        self.assertGreater(len({config["trunk_learning_rate"] for config in full_policy}), 1)
+
     def test_latest_complete_games_are_validation_and_holdout(self):
         games = list(range(10))
         train, validation, holdout = chronological_split(games, validation_games=2, holdout_games=3)
