@@ -43,12 +43,20 @@ class MaiaPersonalUCI:
     def __init__(self, model_path: Path, checkpoint_dir: Path, device_name: str):
         device, self.xm = _device(device_name)
         payload = torch.load(model_path, map_location="cpu", weights_only=True)
-        if payload.get("format") != "maia4all-personal-embedding-v1":
+        if payload.get("format") not in {
+            "maia4all-personal-embedding-v1",
+            "maia4all-personal-model-v2",
+        }:
             raise ValueError("Unsupported Maia personalization artifact")
         embedding = payload.get("player_embedding")
         if not torch.is_tensor(embedding) or embedding.shape != (1, 128):
             raise ValueError("Personal model must contain one 128-dimensional embedding")
         enriched = load_enrichment(checkpoint_dir / "enrichment.pt", device)
+        head_state = payload.get("policy_head")
+        if head_state is not None:
+            if not isinstance(head_state, dict):
+                raise ValueError("policy_head must be a state dictionary or null")
+            enriched.backbone.fc_1.load_state_dict(head_state, strict=True)
         self.policy = PersonalizedPolicy(enriched.backbone, embedding.to(device))
         self.policy.eval()
         self.device = device
