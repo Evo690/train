@@ -25,11 +25,15 @@ PREFIXES = (800, 2_000, 8_000, 20_000, 100_000)
 
 def _maia_imports():
     try:
+        import chess
         import torch
         import torch.nn.functional as F
-        import chess
         from maia4all.adapt import make_policy
-        from maia4all.chess_utils import board_to_tensor, get_all_possible_moves, legal_move_mask
+        from maia4all.chess_utils import (
+            board_to_tensor,
+            get_all_possible_moves,
+            legal_move_mask,
+        )
         from maia4all.dataset import Dataset, PackedDataset, build_cache, to_torch
         from maia4all.personalization import policy_logits
     except ImportError as exc:
@@ -127,7 +131,7 @@ def _device_candidates(torch, requested: str):
     try:
         import torch_xla.core.xla_model as xm
         devices.append(("xla", xm.xla_device(), xm))
-    except Exception:
+    except Exception:  # noqa: BLE001, S110 - XLA is optional in auto mode.
         pass
     return devices
 
@@ -145,28 +149,40 @@ def _make_policy(dataset, checkpoints: Path, device, make_policy, prefix: int):
 
 
 def _scoped_policy(base_policy, scope, torch, policy_logits):
-    """Expose either the personal embedding alone or embedding plus final move head."""
+    """Wrap Maia with the requested trainable policy layers and personal embedding."""
     backbone = base_policy.backbone
     embedding = base_policy.player_embedding
     backbone.requires_grad_(False)
     embedding.requires_grad_(True)
     if scope == "embedding":
-        backbone.fc_1.requires_grad_(False)
         return base_policy
-    if scope != "policy_head":
+    if scope not in ("policy_head", "full_policy"):
         raise ValueError(f"Unknown Maia fine-tuning scope: {scope}")
+    backbone.fc_1.requires_grad_(True)
+    if scope == "full_policy":
+        for module in (backbone.chess_cnn, backbone.to_patch_embedding,
+                       backbone.transformer, backbone.last_ln):
+            module.requires_grad_(True)
+        backbone.pos_embedding.requires_grad_(True)
 
-    class PolicyHeadTuning(torch.nn.Module):
+    class TrainablePolicy(torch.nn.Module):
         def __init__(self):
             super().__init__()
             self.backbone = backbone
             self.player_embedding = embedding
-            self.backbone.fc_1.requires_grad_(True)
+            self.scope = scope
 
         def train(self, mode: bool = True):
             super().train(mode)
-            # Keep pretrained batch-norm statistics and dropout behavior frozen.
-            self.backbone.eval()
+            if self.scope == "policy_head":
+                # Keep pretrained batch-norm statistics and dropout behavior frozen.
+                self.backbone.eval()
+            else:
+                # Train policy weights with dropout, but preserve pretrained BN statistics.
+                self.backbone.train(mode)
+                for module in self.backbone.modules():
+                    if isinstance(module, torch.nn.modules.batchnorm._BatchNorm):
+                        module.eval()
             self.player_embedding.train(mode)
             return self
 
@@ -174,7 +190,32 @@ def _scoped_policy(base_policy, scope, torch, policy_logits):
             personal = self.player_embedding(player_indices)
             return policy_logits(self.backbone, boards, personal, personal)
 
-    return PolicyHeadTuning()
+    return TrainablePolicy()
+
+
+def _optimizer_groups(policy, embedding_lr, head_lr, trunk_lr):
+    """Use a discriminative low learning rate for pretrained network weights."""
+    groups = [{"params": [policy.player_embedding.weight], "lr": embedding_lr}]
+    head, trunk = [], []
+    for name, parameter in policy.backbone.named_parameters():
+        if not parameter.requires_grad:
+            continue
+        if name.startswith("fc_1."):
+            head.append(parameter)
+        else:
+            trunk.append(parameter)
+    if head:
+        groups.append({"params": head, "lr": head_lr, "weight_decay": 0.001})
+    if trunk:
+        groups.append({"params": trunk, "lr": trunk_lr, "weight_decay": 0.01})
+    return groups
+
+
+def _copy_parameters(policy, saved, torch):
+    named = dict(policy.backbone.named_parameters())
+    with torch.no_grad():
+        for name, value in saved.items():
+            named[name].copy_(value.to(named[name].device))
 
 
 def _adaptation_step(policy, optimizer, batch, device, xm, F):
@@ -188,18 +229,17 @@ def _adaptation_step(policy, optimizer, batch, device, xm, F):
 
 def _benchmark_device(name, device, xm, dataset, checkpoints, prefix, make_policy,
                       cache, to_torch, torch, F, policy_logits):
-    """Measure embedding plus final-head steps after warm-up; exclude XLA compile."""
+    """Measure full-policy adaptation after warm-up; exclude XLA compile."""
     base_policy = _make_policy(dataset, checkpoints, device, make_policy, prefix)
-    policy = _scoped_policy(base_policy, "policy_head", torch, policy_logits)
+    policy = _scoped_policy(base_policy, "full_policy", torch, policy_logits)
     policy.train()
     batch_rows = cache.sample([dataset.players[0]], prefix=prefix, rows_per_player=64,
                               seed=91, update=0)
     batch = to_torch(batch_rows, device)
-    optimizer = torch.optim.Adam([
-        {"params": [policy.player_embedding.weight], "lr": 0.003},
-        {"params": list(policy.backbone.fc_1.parameters()), "lr": 1e-5,
-         "weight_decay": 0.001},
-    ], weight_decay=0.0)
+    optimizer = torch.optim.Adam(
+        _optimizer_groups(policy, embedding_lr=3e-4, head_lr=1e-5, trunk_lr=1e-6),
+        weight_decay=0.0,
+    )
 
     try:
         for _ in range(2):
@@ -233,7 +273,7 @@ def select_device(requested, dataset, checkpoints, prefix, make_policy, cache,
                                         policy_logits)
             print(f"Maia adaptation benchmark {name}: {seconds * 1000:.1f} ms / 64 positions")
             results.append((seconds, name, device, xm))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - skip accelerators that fail a real probe.
             print(f"Skipping {name} Maia benchmark: {exc}")
     if not results:
         raise RuntimeError("No available device could run Maia adaptation")
@@ -281,21 +321,22 @@ def _metric(policy, examples, move_to_index, device, torch, F, chess,
 
 
 def _train_trial(policy, cache, player, train_count, validation_examples,
-                 move_to_index, device, xm, args, trial_index, lr, head_lr, anchor,
+                 move_to_index, device, xm, args, trial_index, lr, head_lr, trunk_lr, anchor,
                  prefix, torch, F, to_torch, chess, board_to_tensor, legal_move_mask):
     policy.train()
     initial = policy.player_embedding.weight.detach().clone()
-    head_params = [parameter for parameter in policy.backbone.fc_1.parameters()
-                   if parameter.requires_grad]
-    param_groups = [{"params": [policy.player_embedding.weight], "lr": lr}]
-    if head_params:
-        param_groups.append({"params": head_params, "lr": head_lr, "weight_decay": 0.001})
-    optimizer = torch.optim.Adam(param_groups, weight_decay=0.0)
-    initial_head = {name: value.detach().clone()
-                    for name, value in policy.backbone.fc_1.state_dict().items()}
+    optimizer = torch.optim.Adam(
+        _optimizer_groups(policy, embedding_lr=lr, head_lr=head_lr, trunk_lr=trunk_lr),
+        weight_decay=0.0,
+    )
+    initial_parameters = {
+        name: parameter.detach().cpu().clone()
+        for name, parameter in policy.backbone.named_parameters()
+        if parameter.requires_grad
+    }
     rows_per_step = min(args.batch_size, max(1, min(prefix, train_count)))
     best_weights = initial.clone()
-    best_head = {name: value.clone() for name, value in initial_head.items()}
+    best_parameters = {name: value.clone() for name, value in initial_parameters.items()}
     best_update = 0
     best_metrics = _metric(policy, validation_examples, move_to_index, device, torch, F,
                            chess, board_to_tensor, legal_move_mask, args.eval_batch_size)
@@ -319,14 +360,17 @@ def _train_trial(policy, cache, player, train_count, validation_examples,
                               torch, F, chess, board_to_tensor, legal_move_mask,
                               args.eval_batch_size)
             rank = (metrics["mean_log_loss"], -metrics["top1_accuracy"])
-            print(f"  Maia trial {trial_index}/4 update {update + 1}/{args.max_updates}: "
+            print(f"  Maia trial {trial_index}/{args.trial_count} update {update + 1}/{args.max_updates}: "
                   f"validation top1={metrics['top1_accuracy']:.1%}, "
-                  f"logloss={metrics['mean_log_loss']:.4f}")
+                  f"logloss={metrics['mean_log_loss']:.4f}", flush=True)
             if rank < best_rank:
                 best_rank, best_metrics = rank, metrics
                 best_weights = policy.player_embedding.weight.detach().clone()
-                best_head = {name: value.detach().clone()
-                             for name, value in policy.backbone.fc_1.state_dict().items()}
+                best_parameters = {
+                    name: parameter.detach().cpu().clone()
+                    for name, parameter in policy.backbone.named_parameters()
+                    if parameter.requires_grad
+                }
                 best_update = update + 1
                 stale = 0
             else:
@@ -336,23 +380,21 @@ def _train_trial(policy, cache, player, train_count, validation_examples,
                 break
     with torch.no_grad():
         policy.player_embedding.weight.copy_(best_weights)
-        policy.backbone.fc_1.load_state_dict(best_head)
-    return best_weights.detach().clone(), best_metrics, best_update, best_head
+    _copy_parameters(policy, best_parameters, torch)
+    return best_weights.detach().clone(), best_metrics, best_update, best_parameters
 
 
 def _fit_all_games(policy, cache, player, total_positions, prefix, updates,
-                   learning_rate, head_learning_rate, anchor_weight, args,
+                   learning_rate, head_learning_rate, trunk_learning_rate, anchor_weight, args,
                    torch, F, to_torch, device, xm):
     """Refit the final deliverable on every game after holdout scoring is complete."""
     policy.train()
     initial = policy.player_embedding.weight.detach().clone()
-    head_params = [parameter for parameter in policy.backbone.fc_1.parameters()
-                   if parameter.requires_grad]
-    param_groups = [{"params": [policy.player_embedding.weight], "lr": learning_rate}]
-    if head_params:
-        param_groups.append({"params": head_params, "lr": head_learning_rate,
-                             "weight_decay": 0.001})
-    optimizer = torch.optim.Adam(param_groups, weight_decay=0.0)
+    optimizer = torch.optim.Adam(
+        _optimizer_groups(policy, embedding_lr=learning_rate,
+                          head_lr=head_learning_rate, trunk_lr=trunk_learning_rate),
+        weight_decay=0.0,
+    )
     rows_per_step = min(args.batch_size, max(1, min(prefix, total_positions)))
     for update in range(updates):
         rows = cache.sample([player], prefix=prefix, rows_per_player=rows_per_step,
@@ -415,56 +457,73 @@ def run(args):
     )
     batch_size = args.batch_size
     if batch_size < 1:
-        batch_size = 512 if device.type == "cuda" else 256 if device.type == "xla" else 128
+        if args.scope in ("full_policy", "auto"):
+            batch_size = 64 if device.type == "cuda" else 32 if device.type == "xla" else 16
+        else:
+            batch_size = 512 if device.type == "cuda" else 256 if device.type == "xla" else 128
     args.batch_size = batch_size
     move_list = get_all_possible_moves()
     move_to_index = {move: index for index, move in enumerate(move_list)}
     base_policy = _make_policy(dataset, args.checkpoint_dir, device, make_policy, prefix)
     initial_weights = base_policy.player_embedding.weight.detach().clone()
-    initial_head = {name: value.detach().clone()
-                    for name, value in base_policy.backbone.fc_1.state_dict().items()}
+    initial_backbone_state = {
+        name: value.detach().cpu().clone()
+        for name, value in base_policy.backbone.state_dict().items()
+    }
     baseline_validation = _metric(base_policy, validation_examples, move_to_index, device,
                                   torch, F, chess, board_to_tensor, legal_move_mask,
                                   args.eval_batch_size)
-    # Compare the existing embedding adapter against low-rate updates to Maia's
-    # final move projection. Validation, not the final holdout, chooses the scope.
+    # Candidate scopes range from an embedding adapter to updating the complete
+    # move-policy network. Full-network rates are deliberately much smaller.
     configs = [
         {"scope": "embedding", "learning_rate": 0.003,
-         "head_learning_rate": 0.0, "anchor_weight": 0.0},
+         "head_learning_rate": 0.0, "trunk_learning_rate": 0.0, "anchor_weight": 0.0},
         {"scope": "embedding", "learning_rate": 0.003,
-         "head_learning_rate": 0.0, "anchor_weight": 0.01},
+         "head_learning_rate": 0.0, "trunk_learning_rate": 0.0, "anchor_weight": 0.01},
         {"scope": "policy_head", "learning_rate": 0.003,
-         "head_learning_rate": 1e-5, "anchor_weight": 0.0},
+         "head_learning_rate": 1e-5, "trunk_learning_rate": 0.0, "anchor_weight": 0.0},
         {"scope": "policy_head", "learning_rate": 0.003,
-         "head_learning_rate": 3e-5, "anchor_weight": 0.01},
+         "head_learning_rate": 3e-5, "trunk_learning_rate": 0.0, "anchor_weight": 0.01},
+        {"scope": "full_policy", "learning_rate": 3e-4,
+         "head_learning_rate": 1e-5, "trunk_learning_rate": 1e-6, "anchor_weight": 0.01},
+        {"scope": "full_policy", "learning_rate": 3e-4,
+         "head_learning_rate": 1e-5, "trunk_learning_rate": 3e-6, "anchor_weight": 0.01},
+        {"scope": "full_policy", "learning_rate": 1e-4,
+         "head_learning_rate": 3e-6, "trunk_learning_rate": 1e-6, "anchor_weight": 0.0},
     ]
+    if args.scope != "auto":
+        configs = [config for config in configs if config["scope"] == args.scope]
+    if not configs:
+        raise ValueError(f"No trial configurations for scope {args.scope}")
+    args.trial_count = len(configs)
     best_trial = None
     trials = []
     started = time.perf_counter()
     for trial_number, config in enumerate(configs, start=1):
+        base_policy.backbone.load_state_dict(initial_backbone_state, strict=True)
         with torch.no_grad():
             base_policy.player_embedding.weight.copy_(initial_weights)
-            base_policy.backbone.fc_1.load_state_dict(initial_head)
         trial_policy = _scoped_policy(base_policy, config["scope"], torch, policy_logits)
-        tuned_weights, validation_metrics, selected_updates, tuned_head = _train_trial(
+        tuned_weights, validation_metrics, selected_updates, tuned_parameters = _train_trial(
             trial_policy, cache, args.username, len(train_examples), validation_examples,
             move_to_index, device, xm, args, trial_number,
             config["learning_rate"], config["head_learning_rate"],
-            config["anchor_weight"], prefix, torch, F, to_torch, chess,
-            board_to_tensor, legal_move_mask
+            config["trunk_learning_rate"], config["anchor_weight"], prefix,
+            torch, F, to_torch, chess, board_to_tensor, legal_move_mask
         )
         trial = {**config, "selected_updates": selected_updates,
                  "validation": validation_metrics}
         trials.append(trial)
         rank = (validation_metrics["mean_log_loss"], -validation_metrics["top1_accuracy"])
         if best_trial is None or rank < best_trial[0]:
-            best_trial = (rank, tuned_weights, tuned_head, trial)
+            best_trial = (rank, tuned_weights, tuned_parameters, trial)
     tuning_elapsed = time.perf_counter() - started
-    best_weights, best_head, chosen = best_trial[1], best_trial[2], best_trial[3]
+    best_weights, best_parameters, chosen = best_trial[1], best_trial[2], best_trial[3]
+    base_policy.backbone.load_state_dict(initial_backbone_state, strict=True)
     with torch.no_grad():
         base_policy.player_embedding.weight.copy_(best_weights)
-        base_policy.backbone.fc_1.load_state_dict(best_head)
     evaluation_policy = _scoped_policy(base_policy, chosen["scope"], torch, policy_logits)
+    _copy_parameters(evaluation_policy, best_parameters, torch)
     # First score the validation-selected model on the untouched holdout.
     heldout_baseline = _metric(
         _make_policy(dataset, args.checkpoint_dir, device, make_policy, prefix),
@@ -475,8 +534,9 @@ def run(args):
                               torch, F, chess, board_to_tensor, legal_move_mask,
                               args.eval_batch_size)
     validation_adapted = chosen["validation"]
-    evaluation_weights = best_weights.detach().clone()
-    evaluation_head = {name: value.detach().clone() for name, value in best_head.items()}
+    evaluation_weights = best_weights.detach().cpu().clone()
+    evaluation_parameters = {name: value.detach().cpu().clone()
+                             for name, value in best_parameters.items()}
 
     # Once model selection and holdout reporting are complete, refit the final
     # deliverable on every account game. Holdout metrics above remain an honest
@@ -497,18 +557,18 @@ def run(args):
     final_weights = _fit_all_games(
         final_policy, all_cache, args.username, len(all_examples), all_prefix,
         final_updates, chosen["learning_rate"], chosen["head_learning_rate"],
-        chosen["anchor_weight"], args, torch, F, to_torch, device, xm
+        chosen["trunk_learning_rate"], chosen["anchor_weight"], args,
+        torch, F, to_torch, device, xm
     )
     final_refit_elapsed = time.perf_counter() - final_started
     elapsed = tuning_elapsed + final_refit_elapsed
 
-    trainable_parameter_count = 128
-    if chosen["scope"] == "policy_head":
-        trainable_parameter_count += sum(
-            parameter.numel() for parameter in base_policy.backbone.fc_1.parameters()
-        )
+    trainable_parameter_count = 128 + sum(
+        parameter.numel() for parameter in evaluation_policy.backbone.parameters()
+        if parameter.requires_grad
+    )
     report = {
-        "model": "Maia4All-Strength personalized Maia2 with selective policy-head tuning",
+        "model": "Maia4All-Strength personalized Maia2 with selective full-policy fine-tuning",
         "username": args.username,
         "rating_hint": rating,
         "device": device_name,
@@ -526,6 +586,7 @@ def run(args):
         "selected_hyperparameters": {"scope": chosen["scope"],
                                      "embedding_learning_rate": chosen["learning_rate"],
                                      "policy_head_learning_rate": chosen["head_learning_rate"],
+                                     "trunk_learning_rate": chosen["trunk_learning_rate"],
                                      "anchor_weight": chosen["anchor_weight"],
                                      "selected_updates": chosen["selected_updates"]},
         "validation_trials": trials,
@@ -542,36 +603,40 @@ def run(args):
         "holdout_policy": "newest whole games scored before final refit; never used for tuning",
         "trainable_scope": chosen["scope"],
         "trainable_parameters": trainable_parameter_count,
-        "notes": "The selected run trains the 128-d player embedding and optionally Maia's final policy head; "
-                 "the CNN and transformer remain frozen. Held-out metrics apply to the evaluation adapter, "
-                 "not the final all-games refit.",
+        "notes": "Full-policy mode updates the move CNN, transformer, final move head, and player embedding; "
+                 "the unused auxiliary heads and Elo table remain frozen, and BN running statistics are fixed. "
+                 "Held-out metrics apply to the evaluation adapter, not the final all-games refit.",
     }
     args.output_dir.mkdir(parents=True, exist_ok=True)
     model_out = args.output_dir / "maia_personal.pt"
     evaluation_model_out = args.output_dir / "maia_personal_eval.pt"
     report_out = args.output_dir / "evaluation.json"
 
-    def save_adapter(path, embedding, head_weights, fit_scope):
-        head_state = None if chosen["scope"] == "embedding" else {
-            name: value.detach().cpu() for name, value in head_weights.items()
+    def save_adapter(path, embedding, policy_parameters, fit_scope):
+        parameter_state = {
+            name: value.detach().cpu() for name, value in policy_parameters.items()
         }
         torch.save({
-            "format": "maia4all-personal-model-v2",
+            "format": "maia4all-personal-model-v3",
             "method": "Maia4All-Strength",
             "username": args.username,
             "rating_hint": rating,
             "player_embedding": embedding.detach().cpu(),
-            "policy_head": head_state,
+            "policy_parameters": parameter_state,
             "base_checkpoint": "maia2.pt",
             "enrichment_checkpoint": "enrichment.pt",
             "selected_hyperparameters": report["selected_hyperparameters"],
             "fit_scope": fit_scope,
         }, path)
 
-    save_adapter(model_out, final_weights,
-                 {name: value.detach() for name, value in final_policy.backbone.fc_1.state_dict().items()},
+    final_parameters = {
+        name: parameter.detach()
+        for name, parameter in final_policy.backbone.named_parameters()
+        if parameter.requires_grad
+    }
+    save_adapter(model_out, final_weights, final_parameters,
                  "all account games after holdout evaluation")
-    save_adapter(evaluation_model_out, evaluation_weights, evaluation_head,
+    save_adapter(evaluation_model_out, evaluation_weights, evaluation_parameters,
                  "training games only; validation selected; holdout untouched")
     report_out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Validation Maia top-1: baseline {baseline_validation['top1_accuracy']:.1%}; "
@@ -597,6 +662,9 @@ def main():
     parser.add_argument("--holdout-games", type=int, default=10)
     parser.add_argument("--validation-games", type=int, default=3)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda", "xla"), default="auto")
+    parser.add_argument("--scope", choices=("full_policy", "policy_head", "embedding", "auto"),
+                        default="full_policy",
+                        help="Default full_policy tunes the move-policy network with low LRs; auto compares scopes")
     parser.add_argument("--batch-size", type=int, default=0,
                         help="0 picks a conservative device-specific batch size")
     parser.add_argument("--eval-batch-size", type=int, default=128)

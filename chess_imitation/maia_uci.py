@@ -27,7 +27,7 @@ def _device(name: str):
         try:
             import torch_xla.core.xla_model as xm
             return xm.xla_device(), xm
-        except Exception:
+        except Exception:  # noqa: BLE001 - XLA is an optional accelerator.
             return torch.device("cpu"), None
     if name == "cuda":
         if not torch.cuda.is_available():
@@ -46,12 +46,25 @@ class MaiaPersonalUCI:
         if payload.get("format") not in {
             "maia4all-personal-embedding-v1",
             "maia4all-personal-model-v2",
+            "maia4all-personal-model-v3",
         }:
             raise ValueError("Unsupported Maia personalization artifact")
         embedding = payload.get("player_embedding")
         if not torch.is_tensor(embedding) or embedding.shape != (1, 128):
             raise ValueError("Personal model must contain one 128-dimensional embedding")
         enriched = load_enrichment(checkpoint_dir / "enrichment.pt", device)
+        parameter_state = payload.get("policy_parameters")
+        if parameter_state is not None:
+            if not isinstance(parameter_state, dict):
+                raise ValueError("policy_parameters must be a named tensor dictionary")
+            named = dict(enriched.backbone.named_parameters())
+            with torch.no_grad():
+                for name, value in parameter_state.items():
+                    if name not in named or not torch.is_tensor(value):
+                        raise ValueError(f"Invalid personalized policy parameter: {name}")
+                    if named[name].shape != value.shape:
+                        raise ValueError(f"Shape mismatch for personalized parameter {name}")
+                    named[name].copy_(value.to(device))
         head_state = payload.get("policy_head")
         if head_state is not None:
             if not isinstance(head_state, dict):
@@ -132,7 +145,7 @@ class MaiaPersonalUCI:
                 try:
                     move = self.choose()
                     print(f"bestmove {move.uci() if move else '0000'}", flush=True)
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001 - keep the UCI process alive after a bad move.
                     print(f"info string Maia move selection failed: {exc}", flush=True)
                     fallback = next(iter(self.board.legal_moves), None)
                     print(f"bestmove {fallback.uci() if fallback else '0000'}", flush=True)
