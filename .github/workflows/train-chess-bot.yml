@@ -1,0 +1,67 @@
+name: Train Chess Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      username:
+        description: Chess.com username
+        required: true
+        default: Uchihamadara_169
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CHESS_USERNAME: ${{ inputs.username }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: chess_bot/requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r chess_bot/requirements.txt
+
+      - name: Test bot
+        run: python -m unittest discover -s tests -v
+
+      - name: Download public games
+        run: python chess_bot/bot.py download --username "$CHESS_USERNAME"
+
+      - name: Split games into training and holdout sets
+        run: python chess_bot/bot.py prepare --username "$CHESS_USERNAME"
+
+      - name: Train model
+        run: python chess_bot/bot.py train --username "$CHESS_USERNAME"
+
+      - name: Evaluate held-out games
+        run: |
+          python chess_bot/bot.py evaluate | tee chess_data/evaluation.txt
+          {
+            echo '## Chess bot evaluation'
+            echo '```'
+            cat chess_data/evaluation.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload model and game splits
+        uses: actions/upload-artifact@v4
+        with:
+          name: chess-bot-model
+          path: |
+            chess_data/model.json
+            chess_data/evaluation.txt
+            chess_data/split/train.pgn
+            chess_data/split/holdout.pgn
+          if-no-files-found: error
+          retention-days: 30
