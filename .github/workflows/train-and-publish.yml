@@ -1,0 +1,119 @@
+name: Train, evaluate, and publish chess bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      username:
+        description: Chess.com username
+        required: true
+        default: Uchihamadara_169
+        type: string
+      holdout:
+        description: Newest games reserved for evaluation
+        required: true
+        default: "10"
+        type: string
+  schedule:
+    - cron: "23 5 1 * *"
+
+permissions:
+  actions: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: chess-bot-pages
+  cancel-in-progress: false
+
+jobs:
+  train-evaluate-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r chess_imitation/requirements.txt
+          npm ci
+
+      - name: Test training and browser policy
+        run: |
+          python -m unittest discover -s chess_imitation -v
+          npm test
+
+      - name: Fetch public Chess.com games
+        env:
+          PLAYER_USERNAME: ${{ inputs.username || 'Uchihamadara_169' }}
+        run: python chess_imitation/fetch_games.py "$PLAYER_USERNAME"
+
+      - name: Train and evaluate with a chronological game holdout
+        env:
+          PLAYER_USERNAME: ${{ inputs.username || 'Uchihamadara_169' }}
+          HOLDOUT_GAMES: ${{ inputs.holdout || '10' }}
+        run: >-
+          python chess_imitation/train.py
+          --pgn "data/${PLAYER_USERNAME,,}.pgn"
+          --username "$PLAYER_USERNAME"
+          --holdout "$HOLDOUT_GAMES"
+
+      - name: Assemble static play page
+        run: |
+          mkdir -p pages-dist
+          cp site/index.html site/style.css site/app.js site/policy.js pages-dist/
+          cp node_modules/chess.js/dist/esm/chess.js pages-dist/chess.js
+          cp node_modules/chess.js/LICENSE pages-dist/CHESS_JS_LICENSE.txt
+          cp chess_imitation/model.json pages-dist/model.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          model = json.loads(Path("chess_imitation/model.json").read_text())
+          report = {
+              "username": model["username"],
+              "training_games": model["training_games"],
+              "heldout_games": model["heldout_games"],
+              "training_positions": model["training_positions"],
+              "estimated_rating": model["estimated_rating"],
+              "metrics": model["metrics"],
+              "split": model["split"],
+          }
+          Path("pages-dist/evaluation.json").write_text(json.dumps(report, indent=2) + "\n")
+          PY
+
+      - name: Upload trained model and evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: chess-bot-model-and-evaluation
+          path: |
+            chess_imitation/model.json
+            pages-dist/evaluation.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static play page
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
+
+      - name: Deploy play page
+        id: deployment
+        uses: actions/deploy-pages@v4

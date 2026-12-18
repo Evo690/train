@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121b22">
+  <title>Player-style Chess Bot</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Player-style chess home"><span class="brand-mark">♞</span> <span>STYLE<span class="brand-muted">CHESS</span></span></a>
+      <span class="badge"><i></i> MODEL-DRIVEN BOT</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">A small learned policy, trained on public games</div>
+      <h1>Play a game.<br><span>Study a style.</span></h1>
+      <p class="lede">Play against a chess bot whose move preferences were learned from the selected player's games. This is an experimental style model, not a calibrated rating or a perfect replica.</p>
+    </section>
+
+    <section class="game-layout" aria-label="Chess game">
+      <div class="board-column">
+        <div class="player-row opponent-row">
+          <div class="avatar bot-avatar">♞</div>
+          <div class="player-info"><strong id="bot-name">Style bot</strong><span id="bot-detail">Loading model…</span></div>
+          <span class="turn-indicator" id="bot-turn" aria-label="Bot to move"></span>
+        </div>
+        <div class="board-frame">
+          <div id="board" class="board" role="grid" aria-label="Chess board"></div>
+        </div>
+        <div class="player-row human-row">
+          <div class="avatar human-avatar">♙</div>
+          <div class="player-info"><strong>You</strong><span id="human-detail">White</span></div>
+          <span class="turn-indicator" id="human-turn" aria-label="Your turn"></span>
+        </div>
+      </div>
+
+      <aside class="game-panel">
+        <div class="panel-heading"><span>GAME ROOM</span><span class="live-dot"></span></div>
+        <div id="status" class="status-box" role="status" aria-live="polite">Loading the model…</div>
+        <label class="select-label" for="human-color">Play as</label>
+        <select id="human-color" class="select-control">
+          <option value="w">White</option>
+          <option value="b">Black</option>
+        </select>
+        <div class="button-row">
+          <button id="new-game" class="primary-button">New game</button>
+          <button id="undo" class="secondary-button" title="Undo the last turn">Undo</button>
+        </div>
+        <div class="moves-heading"><span>MOVE LIST</span><span id="move-count">0 plies</span></div>
+        <ol id="move-list" class="move-list" aria-label="Moves"></ol>
+        <div class="model-card">
+          <div class="model-icon">✳</div>
+          <div><strong>How this bot thinks</strong><p>Its learned move preferences choose among legal moves. It is not Stockfish, and results depend on the games available for training.</p></div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="page-footer"><span>Built with chess.js and an open-source training pipeline.</span><span id="model-status">Waiting for model</span></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
