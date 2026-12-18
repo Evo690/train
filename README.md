@@ -1,5 +1,5 @@
 # Player-style chess bot
 
-This repository's canonical Chess.com bot, training workflow, and local play commands are documented in [chess_bot/README.md](chess_bot/README.md).
+This PR adds an **independent** player-style pipeline under [`chess_imitation/`](chess_imitation/README.md), alongside the existing `chess_bot/` implementation. The new pipeline uses a compact learned move reranker, offers Stockfish-backed UCI play, trains/evaluates in one GitHub workflow, and publishes a browser play page.
 
-For a one-click Google Colab workflow (CPU/GPU/TPU auto-benchmark, public-game download, training, held-out evaluation, and model download), open [`chess_bot/Colab_Train.ipynb`](chess_bot/Colab_Train.ipynb). The GitHub Actions workflow can also train/evaluate, upload artifacts, and publish the browser game to GitHub Pages.
+For a one-click Colab start, open [`chess_imitation/Colab_Train.ipynb`](chess_imitation/Colab_Train.ipynb). The trainer benchmarks NumPy CPU against available CUDA/XLA accelerators and picks the fastest backend.

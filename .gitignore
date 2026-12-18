@@ -1,5 +1,11 @@
-# Generated player archives, splits, models and site build artifacts
+# Generated archives, models, reports and site build artifacts
 /chess_data/
+/data/*.pgn
+/chess_imitation/model.json
+/chess_imitation/evaluation.json
+/chess_imitation/player-style-results.zip
+/chess_imitation/__pycache__/
+/chess_imitation/tests/__pycache__/
 /chess_bot/__pycache__/
 /tests/__pycache__/
 pages-dist/

@@ -1,4 +1,4 @@
-const PIECE_TYPE = { p: 1, n: 2, b: 3, r: 4, q: 5, k: 6 };
+const TYPE_INDEX = { p: 1, n: 2, b: 3, r: 4, q: 5, k: 6 };
 const FILES = 'abcdefgh';
 
 function squareIndex(square, color) {
@@ -8,49 +8,60 @@ function squareIndex(square, color) {
   return rank * 8 + file;
 }
 
-// Mirrors chess_bot.bot.features(), preserving model compatibility.
+// Feature order matches chess_imitation/train.py and the UCI reranker.
 export function moveFeatures(game, move) {
-  const piece = PIECE_TYPE[move.piece];
-  const origin = squareIndex(move.from, game.turn());
-  const target = squareIndex(move.to, game.turn());
-  const boardPieces = game.board().flat().filter(Boolean).length;
-  const phase = game.moveNumber() <= 10 ? 'opening' : (boardPieces > 12 ? 'middle' : 'end');
-  const capture = move.isCapture();
-  const captured = move.isEnPassant() ? 1 : PIECE_TYPE[move.captured];
+  const color = game.turn();
+  const from = squareIndex(move.from, color);
+  const to = squareIndex(move.to, color);
+  const features = Array(158).fill(0);
+  features[from] = 1;
+  features[64 + to] = 1;
+  features[128 + TYPE_INDEX[move.piece] - 1] = 1;
+  if (move.captured) features[134 + TYPE_INDEX[move.captured] - 1] = 1;
+  if (move.promotion) features[140 + TYPE_INDEX[move.promotion] - 2] = 1;
   const probe = new game.constructor(game.fen());
   probe.move(move.san);
-  const promotion = move.promotion ? PIECE_TYPE[move.promotion] : 'None';
-  const inCheck = game.isCheck() ? 'True' : 'False';
-  return [
-    'bias',
-    `piece:${piece}`,
-    `from:${piece}:${origin}`,
-    `to:${piece}:${target}`,
-    `move:${piece}:${origin}:${target}`,
-    `phase-piece:${phase}:${piece}`,
-    `phase-to:${phase}:${piece}:${target}`,
-    capture ? `capture:${piece}:${captured}` : 'quiet',
-    `check:${probe.isCheck() ? 'True' : 'False'}`,
-    `castle:${move.isKingsideCastle() || move.isQueensideCastle() ? 'True' : 'False'}`,
-    `promotion:${promotion}`,
-    `in-check:${inCheck}:${piece}`,
-  ];
+  const offset = 145;
+  features[offset] = Number(move.isCapture());
+  features[offset + 1] = Number(move.isKingsideCastle() || move.isQueensideCastle());
+  features[offset + 2] = Number(probe.isCheck());
+  features[offset + 3] = Number(move.piece === 'p');
+  features[offset + 4] = Number(move.piece === 'n');
+  features[offset + 5] = Number(move.piece === 'b');
+  features[offset + 6] = Number(move.piece === 'r');
+  features[offset + 7] = Number(move.piece === 'q');
+  const fromRank = Number(move.from[1]) - 1;
+  const toRank = Number(move.to[1]) - 1;
+  const orientedFromRank = color === 'b' ? 7 - fromRank : fromRank;
+  const orientedToRank = color === 'b' ? 7 - toRank : toRank;
+  const fileDelta = FILES.indexOf(move.to[0]) - FILES.indexOf(move.from[0]);
+  features[offset + 8] = (orientedToRank - orientedFromRank) / 7;
+  features[offset + 9] = Math.abs(fileDelta) / 7;
+  const toFile = FILES.indexOf(move.to[0]);
+  features[offset + 10] = 1 - (Math.abs(toFile - 3.5) + Math.abs(orientedToRank - 3.5)) / 7;
+  const opponent = color === 'w' ? 'b' : 'w';
+  features[offset + 11] = Number(game.isAttacked(move.to, opponent));
+  features[offset + 12] = Number(game.isAttacked(move.to, color));
+  return features;
 }
 
 export function scoreMove(weights, game, move) {
-  return moveFeatures(game, move).reduce((score, token) => score + (weights[token] || 0), 0);
+  const features = moveFeatures(game, move);
+  let value = 0;
+  for (let i = 0; i < features.length; i++) value += weights[i] * features[i];
+  return value;
 }
 
-export function chooseMove(weights, game, moves, temperature = 1) {
+export function chooseMove(weights, game, moves, temperature = 1.0) {
   if (!moves.length) return null;
   const scores = moves.map(move => scoreMove(weights, game, move) / temperature);
-  const highest = Math.max(...scores);
-  const probabilities = scores.map(score => Math.exp(score - highest));
+  const peak = Math.max(...scores);
+  const probabilities = scores.map(score => Math.exp(score - peak));
   const total = probabilities.reduce((sum, value) => sum + value, 0);
-  let draw = Math.random() * total;
+  let sample = Math.random() * total;
   for (let i = 0; i < moves.length; i++) {
-    draw -= probabilities[i];
-    if (draw <= 0) return moves[i];
+    sample -= probabilities[i];
+    if (sample <= 0) return moves[i];
   }
   return moves[moves.length - 1];
 }

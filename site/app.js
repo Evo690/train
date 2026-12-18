@@ -197,18 +197,20 @@ async function loadModel() {
     const response = await fetch('./model.json', { cache: 'no-store' });
     if (!response.ok) throw new Error(`Model file returned ${response.status}`);
     const candidate = await response.json();
-    if (candidate.version !== 1 || !candidate.weights || Array.isArray(candidate.weights) || typeof candidate.weights !== 'object') {
+    if (candidate.format !== 'chess-imitation-ranker-v2' || !Array.isArray(candidate.weights) || candidate.weights.length !== 158) {
       throw new Error('Model format did not match this page');
     }
     model = candidate;
     const name = candidate.username || 'trained player';
     els.botName.textContent = `${name} style`;
-    els.botDetail.textContent = `${candidate.training_games} training games`;
+    const rating = candidate.estimated_rating ? ` · historical rating ~${candidate.estimated_rating}` : '';
+    els.botDetail.textContent = `${candidate.training_games} training games${rating}`;
     try {
       const evaluationResponse = await fetch('./evaluation.json', { cache: 'no-store' });
       if (evaluationResponse.ok) {
         const evaluation = await evaluationResponse.json();
-        const result = evaluation.top1_accuracy ? ` · held-out top-1 ${evaluation.top1_accuracy}` : '';
+        const top1 = evaluation.heldout?.top1_accuracy;
+        const result = Number.isFinite(top1) ? ` · held-out top-1 ${(top1 * 100).toFixed(1)}%` : '';
         els.modelStatus.textContent = `${evaluation.heldout_games || 'Held-out'} evaluation games${result}`;
       } else {
         els.modelStatus.textContent = 'Model loaded';

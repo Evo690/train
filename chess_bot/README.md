@@ -1,25 +1,15 @@
 # Player-style chess bot
 
-A small supervised move model using public Chess.com games. It learns a probability distribution over **legal moves** using a softmax model with interpretable move, piece, capture, check and game-phase features. The original trainer is CPU-only; an optional batched PyTorch trainer accelerates training and benchmarks CPU/CUDA. This is imitation learning, not a promise to reproduce the player's rating, tactics, or personality. In particular it has no lookahead and can blunder badly.
+A small CPU-only supervised move model using public Chess.com games. It learns a probability distribution over **legal moves** using a softmax model with interpretable move, piece, capture, check and game-phase features. It trains only on the named player's moves; no engine or GPU is needed. This is imitation learning, not a promise to reproduce the player's rating, tactics, or personality. In particular it has no lookahead and can blunder badly.
 
-## Easiest option: train in Google Colab
+## Easiest option: train with GitHub Actions
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Evo690/train/blob/arena/04d0e538-train/chess_bot/Colab_Train.ipynb)
+1. Push these changes to GitHub. The workflow must be present on the repository's **default branch** before GitHub shows the manual Run workflow button (merge it there first if needed).
+2. Open the repository on GitHub → **Actions** → **Train Chess Bot** → **Run workflow**. Leave the username as `Uchihamadara_169`, or enter another public Chess.com username, and click **Run workflow**. No API key is needed.
+3. Open the completed run to see the held-out evaluation in its summary. Download **chess-bot-model** from its Artifacts section. It contains `model.json`, `evaluation.txt`, and the separate training and holdout PGNs. Artifacts expire after 30 days. Access to them follows the repository's Actions permissions, so consider the visibility of the public game data before running.
+4. To play locally, unzip the artifact, install Python 3.9+ and `pip install -r chess_bot/requirements.txt`, then run `python chess_bot/bot.py play --model PATH/TO/model.json`. Enter moves like `e4` or `Nf3`.
 
-Open [`Colab_Train.ipynb`](Colab_Train.ipynb), choose **Runtime → Change runtime type → GPU** if a GPU is available, then run the cells from top to bottom. Edit the username/holdout/epoch settings in the notebook if needed. The fast trainer benchmarks CPU, CUDA, and an available PyTorch/XLA TPU for the actual batch shape and picks the quicker one; an accelerator is not automatically assumed to be faster for this small model. It keeps the same model format as `bot.py`, evaluates only on the reserved game split, and downloads a zip containing the model plus evaluation report to your computer. Game PGNs remain in the temporary Colab session.
-
-The fast trainer needs PyTorch and NumPy (already present in most Colab runtimes); locally install them with `pip install -r chess_bot/requirements-fast.txt`. To force a device use `--device cpu`, `--device cuda`, or (in a configured Colab TPU runtime with `torch_xla`) `--device xla`; `--device auto` is the default. XLA support is optional and skipped when unavailable, and small batches may still run fastest on CPU.
-
-## Train, evaluate, upload and publish with GitHub Actions
-
-PR #1 added the canonical `chess_bot` pipeline and is merged into `main`. This branch updates its existing workflow rather than creating a second chess-training workflow.
-
-1. Merge this PR into the repository's **default branch**. GitHub only offers manual workflow dispatch from the default branch.
-2. If needed, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** once.
-3. Open **Actions → Train Chess Bot and Publish Play Page → Run workflow**. Leave the account as `Uchihamadara_169` or enter another public username; the holdout fraction defaults to 20% of complete games.
-4. The run evaluates on the separate holdout, uploads model/evaluation/game-split artifacts, and deploys the browser play page. After a successful run, GitHub shows the Pages URL in the workflow's `github-pages` environment. The workflow also retrains monthly.
-
-Artifacts expire after 30 days and contain the train/holdout PGNs, so check repository visibility and data-handling requirements. A failed download or too-small dataset fails the workflow rather than publishing a misleading result. Evaluation is move matching, not a rating estimate.
+The workflow downloads games from Chess.com's public API, splits them by game, trains on the training set, evaluates on the holdout, and uploads the results. A failed download or too few games fails the run rather than uploading a misleading model. GitHub-hosted runners need to be enabled for the repository. The evaluation is move matching, not a rating estimate.
 
 ## Train locally instead
 

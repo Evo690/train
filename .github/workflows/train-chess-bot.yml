@@ -1,4 +1,4 @@
-name: Train Chess Bot and Publish Play Page
+name: Train Chess Bot
 
 on:
   workflow_dispatch:
@@ -8,34 +8,16 @@ on:
         required: true
         default: Uchihamadara_169
         type: string
-      holdout:
-        description: Fraction of whole games reserved for evaluation
-        required: true
-        default: "0.2"
-        type: string
-  schedule:
-    - cron: "23 5 1 * *"
 
 permissions:
-  actions: write
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: chess-bot-pages
-  cancel-in-progress: false
 
 jobs:
   train:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     env:
-      CHESS_USERNAME: ${{ inputs.username || 'Uchihamadara_169' }}
-      HOLDOUT_FRACTION: ${{ inputs.holdout || '0.2' }}
+      CHESS_USERNAME: ${{ inputs.username }}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -47,27 +29,17 @@ jobs:
           cache: pip
           cache-dependency-path: chess_bot/requirements.txt
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-
       - name: Install dependencies
-        run: |
-          python -m pip install -r chess_bot/requirements.txt
-          npm ci
+        run: python -m pip install -r chess_bot/requirements.txt
 
-      - name: Test bot and page policy
-        run: |
-          python -m unittest discover -s tests -v
-          npm test
+      - name: Test bot
+        run: python -m unittest discover -s tests -v
 
       - name: Download public games
         run: python chess_bot/bot.py download --username "$CHESS_USERNAME"
 
       - name: Split games into training and holdout sets
-        run: python chess_bot/bot.py prepare --username "$CHESS_USERNAME" --holdout "$HOLDOUT_FRACTION"
+        run: python chess_bot/bot.py prepare --username "$CHESS_USERNAME"
 
       - name: Train model
         run: python chess_bot/bot.py train --username "$CHESS_USERNAME"
@@ -76,43 +48,16 @@ jobs:
         run: |
           python chess_bot/bot.py evaluate | tee chess_data/evaluation.txt
           {
-            echo '## Chess bot held-out evaluation'
+            echo '## Chess bot evaluation'
             echo '```'
             cat chess_data/evaluation.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Assemble browser play page
-        run: |
-          mkdir -p pages-dist
-          cp site/index.html site/style.css site/app.js site/policy.js pages-dist/
-          cp node_modules/chess.js/dist/esm/chess.js pages-dist/chess.js
-          cp node_modules/chess.js/LICENSE pages-dist/CHESS_JS_LICENSE.txt
-          cp chess_data/model.json pages-dist/model.json
-          python - <<'PY'
-          import json
-          import re
-          from pathlib import Path
-          model = json.loads(Path('chess_data/model.json').read_text())
-          evaluation = Path('chess_data/evaluation.txt').read_text()
-          games = re.search(r'Games: (\d+); player moves: (\d+)', evaluation)
-          accuracy = re.search(r'Top-1 accuracy: ([0-9.]+%); top-3 accuracy: ([0-9.]+%)', evaluation)
-          report = {
-              'username': model['username'],
-              'training_games': model['training_games'],
-              'heldout_games': int(games.group(1)) if games else None,
-              'heldout_positions': int(games.group(2)) if games else None,
-              'top1_accuracy': accuracy.group(1) if accuracy else None,
-              'top3_accuracy': accuracy.group(2) if accuracy else None,
-              'summary': evaluation,
-          }
-          Path('pages-dist/evaluation.json').write_text(json.dumps(report, indent=2) + '\n')
-          PY
-
-      - name: Upload model, evaluation, and game splits
+      - name: Upload model and game splits
         uses: actions/upload-artifact@v4
         with:
-          name: chess-bot-model-and-evaluation
+          name: chess-bot-model
           path: |
             chess_data/model.json
             chess_data/evaluation.txt
@@ -120,15 +65,3 @@ jobs:
             chess_data/split/holdout.pgn
           if-no-files-found: error
           retention-days: 30
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload static play page
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: pages-dist
-
-      - name: Deploy play page
-        id: deployment
-        uses: actions/deploy-pages@v4
